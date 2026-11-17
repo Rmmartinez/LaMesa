@@ -1,0 +1,2 @@
+El proyecto propone una tienda online para que el público general pueda explorar, comparar ycomprar juegos de mesa. La propuesta responde a una necesidad habitual al elegir un juego:encontrar una opción adecuada para la cantidad de personas, las edades y el tiempodisponible.
+El catálogo destacará tres características de cada juego: cantidad de jugadores, edad mínimarecomendada y duración estimada. Así, quien compra podrá evaluar rápidamente si un juegose adapta a su grupo y a la ocasión

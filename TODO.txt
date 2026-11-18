@@ -1,0 +1,24 @@
+//Productos
+Agregar mas imagenes al archivo de productos.
+Mostrar 10 productos por pagina (paginado)
+
+//AUTH
+Manejo de sesiones, validar cuando se llama a la comprobacion de sesion/token.
+Que aparezca un boton de ir a admin panel si se logueo un administrador. *COMPARTIDO
+
+//Carrito
+Validar que el carrito sea consistente entre distintas pestanias. Sincronizar los datos.
+Crear el modal de carrito, por separado la pagina del carrito y el checkout como pagina independiente.
+Cargar los datos del checkout a partir de lo guardado en el carrito en el local storage.
+--Para mas adelante: Almacenar el carrito en una tabla asociada al usuario.
+
+//Admin
+Que aparezca un boton de ir a admin panel si se logueo un administrador. *COMPARTIDO
+Que en el dashboard muestre la ganancia esperada por producto. La cantidad vendida y el mas vendido.
+
+
+
+
+//BASE de datos
+Agregar un campo de precio de compra para diferenciarlo del precio de venta
+Agregar un campo de vendidos a los productos.

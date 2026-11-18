@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "nombre": "Administrador",
+    "email": "admin@tiendajuegos.com",
+    "password": "admin123",
+    "rol": "admin"
+  },
+  {
+    "id": 2,
+    "nombre": "Nahuel Gómez",
+    "email": "cliente@tiendajuegos.com",
+    "password": "user123",
+    "rol": "user"
+  }
+]

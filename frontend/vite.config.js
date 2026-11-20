@@ -18,7 +18,11 @@ function servirDatabase() {
           return;
         }
 
-        res.setHeader("Content-Type", "application/json; charset=utf-8");
+        // determinar el tipo de contenido según la extensión del archivo, para las imágenes PNG y los archivos JSON
+        const tipo = ruta.endsWith(".png")
+          ? "image/png"
+          : "application/json; charset=utf-8";
+        res.setHeader("Content-Type", tipo);
         fs.createReadStream(archivo).pipe(res);
       });
     },

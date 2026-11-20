@@ -5,7 +5,11 @@
     "descripcion": "Los jugadores intentan ser el poder dominante en la isla de Catan construyendo asentamientos, ciudades y caminos.",
     "precio": 48500.00,
     "stock": 15,
-    "imagen_url": "https://cf.geekdo-images.com/W3A3h33m_3B2kG443P-E6w__itemrep/img/18-200x150.jpg",
+    "imagenes": [
+      "/database/img/Catan/Catan1.png",
+      "/database/img/Catan/Catan2.png",
+      "/database/img/Catan/Catan3.png"
+    ],
     "jugadores_min": 3,
     "jugadores_max": 4,
     "edad_minima": 10,
@@ -19,7 +23,11 @@
     "descripcion": "Juego de colocación de fichas donde los jugadores desarrollan el área alrededor de una ciudad medieval.",
     "precio": 32000.00,
     "stock": 20,
-    "imagen_url": "https://cf.geekdo-images.com/ok9-443p903K-p4k2p43p__itemrep/img/18-200x150.jpg",
+    "imagenes": [
+      "/database/img/Carcassonne/Carcassonne1.png",
+      "/database/img/Carcassonne/Carcassonne2.png",
+      "/database/img/Carcassonne/Carcassonne3.png"
+    ],
     "jugadores_min": 2,
     "jugadores_max": 5,
     "edad_minima": 7,
@@ -33,7 +41,11 @@
     "descripcion": "Dos jefes de espías compiten para ver quién hace contacto con todos sus agentes secretos primero mediante pistas de una sola palabra.",
     "precio": 24500.00,
     "stock": 30,
-    "imagen_url": "https://cf.geekdo-images.com/F_k43290p-E44329p__itemrep/img/18-200x150.jpg",
+    "imagenes": [
+      "/database/img/Codenames/Codenames1.png",
+      "/database/img/Codenames/Codenames2.png",
+      "/database/img/Codenames/Codenames3.png"
+    ],
     "jugadores_min": 2,
     "jugadores_max": 8,
     "edad_minima": 14,
@@ -47,7 +59,11 @@
     "descripcion": "Juego de aventura en tren donde los jugadores conectan ciudades de todo el mapa construyendo rutas ferroviarias.",
     "precio": 54000.00,
     "stock": 10,
-    "imagen_url": "https://cf.geekdo-images.com/ZW3A3h33m_3B2kG443P__itemrep/img/18-200x150.jpg",
+    "imagenes": [
+      "/database/img/TicketToRide/TicketToRide1.png",
+      "/database/img/TicketToRide/TicketToRide2.png",
+      "/database/img/TicketToRide/TicketToRide3.png"
+    ],
     "jugadores_min": 2,
     "jugadores_max": 5,
     "edad_minima": 8,
@@ -61,7 +77,11 @@
     "descripcion": "Un juego cooperativo donde un equipo de especialistas debe detener la propagación de cuatro plagas mortales a nivel mundial.",
     "precio": 42000.00,
     "stock": 12,
-    "imagen_url": "https://cf.geekdo-images.com/S3p33m_3B2kG443P-E6w__itemrep/img/18-200x150.jpg",
+    "imagenes": [
+      "/database/img/Pandemic/Pandemic1.png",
+      "/database/img/Pandemic/Pandemic2.png",
+      "/database/img/Pandemic/Pandemic3.png"
+    ],
     "jugadores_min": 1,
     "jugadores_max": 4,
     "edad_minima": 8,
@@ -75,7 +95,11 @@
     "descripcion": "Juego ilustrado de adivinanzas creativas y narración de historias donde las cartas de ensueño guían la imaginación.",
     "precio": 36500.00,
     "stock": 18,
-    "imagen_url": "https://cf.geekdo-images.com/dixit-cover__itemrep/img/18-200x150.jpg",
+    "imagenes": [
+      "/database/img/Dixit/Dixit1.png",
+      "/database/img/Dixit/Dixit2.png",
+      "/database/img/Dixit/Dixit3.png"
+    ],
     "jugadores_min": 3,
     "jugadores_max": 6,
     "edad_minima": 8,
@@ -89,7 +113,11 @@
     "descripcion": "Lidera una de las siete grandes ciudades de la Antigüedad y desarrolla su economía, ciencia, cultura y fuerza militar.",
     "precio": 51000.00,
     "stock": 8,
-    "imagen_url": "https://cf.geekdo-images.com/7wonders__itemrep/img/18-200x150.jpg",
+    "imagenes": [
+      "/database/img/SevenWonders/SevenWonders1.png",
+      "/database/img/SevenWonders/SevenWonders2.png",
+      "/database/img/SevenWonders/SevenWonders3.png"
+    ],
     "jugadores_min": 2,
     "jugadores_max": 7,
     "edad_minima": 10,
@@ -103,7 +131,11 @@
     "descripcion": "Diseña las paredes del Palacio Real de Évora colocando hermosos azulejos decorativos en tu tablero.",
     "precio": 46000.00,
     "stock": 14,
-    "imagen_url": "https://cf.geekdo-images.com/azul-cover__itemrep/img/18-200x150.jpg",
+    "imagenes": [
+      "/database/img/Azul/Azul1.png",
+      "/database/img/Azul/Azul2.png",
+      "/database/img/Azul/Azul3.png"
+    ],
     "jugadores_min": 2,
     "jugadores_max": 4,
     "edad_minima": 8,
@@ -117,7 +149,11 @@
     "descripcion": "Atrae a una amplia variedad de aves fascinantes a tu red de reservas naturales en este juego estratégico de cartas.",
     "precio": 68000.00,
     "stock": 6,
-    "imagen_url": "https://cf.geekdo-images.com/wingspan__itemrep/img/18-200x150.jpg",
+    "imagenes": [
+      "/database/img/Wingspan/Wingspan1.png",
+      "/database/img/Wingspan/Wingspan2.png",
+      "/database/img/Wingspan/Wingspan3.png"
+    ],
     "jugadores_min": 1,
     "jugadores_max": 5,
     "edad_minima": 10,
@@ -131,7 +167,11 @@
     "descripcion": "Una versión muy estratégica y gatuna de la ruleta rusa con cartas explosivas y desactivadores.",
     "precio": 19500.00,
     "stock": 25,
-    "imagen_url": "https://cf.geekdo-images.com/explodingkittens__itemrep/img/18-200x150.jpg",
+    "imagenes": [
+      "/database/img/ExplodingKittens/ExplodingKittens1.png",
+      "/database/img/ExplodingKittens/ExplodingKittens2.png",
+      "/database/img/ExplodingKittens/ExplodingKittens3.png"
+    ],
     "jugadores_min": 2,
     "jugadores_max": 5,
     "edad_minima": 7,
@@ -145,7 +185,11 @@
     "descripcion": "Corporaciones compiten por hacer habitable el planeta rojo elevando la temperatura, el oxígeno y los océanos.",
     "precio": 72000.00,
     "stock": 5,
-    "imagen_url": "https://cf.geekdo-images.com/terramars__itemrep/img/18-200x150.jpg",
+    "imagenes": [
+      "/database/img/TerraformingMars/TerraformingMars1.png",
+      "/database/img/TerraformingMars/TerraformingMars2.png",
+      "/database/img/TerraformingMars/TerraformingMars3.png"
+    ],
     "jugadores_min": 1,
     "jugadores_max": 5,
     "edad_minima": 12,
@@ -159,7 +203,11 @@
     "descripcion": "Usa la deducción, el farol y las influencias ocultas para eliminar el poder de tus rivales en un futuro distópico.",
     "precio": 16000.00,
     "stock": 40,
-    "imagen_url": "https://cf.geekdo-images.com/coup-cover__itemrep/img/18-200x150.jpg",
+    "imagenes": [
+      "/database/img/Coup/Coup1.png",
+      "/database/img/Coup/Coup2.png",
+      "/database/img/Coup/Coup3.png"
+    ],
     "jugadores_min": 2,
     "jugadores_max": 6,
     "edad_minima": 10,
@@ -173,7 +221,11 @@
     "descripcion": "Conviértete en un mercader del Renacimiento que adquiere minas, medios de transporte y comercios de gemas.",
     "precio": 39000.00,
     "stock": 15,
-    "imagen_url": "https://cf.geekdo-images.com/splendor__itemrep/img/18-200x150.jpg",
+    "imagenes": [
+      "/database/img/Splendor/Splendor1.png",
+      "/database/img/Splendor/Splendor2.png",
+      "/database/img/Splendor/Splendor3.png"
+    ],
     "jugadores_min": 2,
     "jugadores_max": 4,
     "edad_minima": 10,
@@ -187,7 +239,11 @@
     "descripcion": "Controla a un monstruo gigante que lucha por el dominio absoluto y la destrucción de la ciudad de Tokio.",
     "precio": 38000.00,
     "stock": 11,
-    "imagen_url": "https://cf.geekdo-images.com/kingoftokyo__itemrep/img/18-200x150.jpg",
+    "imagenes": [
+      "/database/img/KingOfTokyo/KingOfTokyo1.png",
+      "/database/img/KingOfTokyo/KingOfTokyo2.png",
+      "/database/img/KingOfTokyo/KingOfTokyo3.png"
+    ],
     "jugadores_min": 2,
     "jugadores_max": 6,
     "edad_minima": 8,
@@ -201,7 +257,11 @@
     "descripcion": "Juego de cartas cooperativo de bazas donde la tripulación se embarca en misiones submarinas desafiantes.",
     "precio": 22000.00,
     "stock": 22,
-    "imagen_url": "https://cf.geekdo-images.com/thecrew__itemrep/img/18-200x150.jpg",
+    "imagenes": [
+      "/database/img/TheCrew/TheCrew1.png",
+      "/database/img/TheCrew/TheCrew2.png",
+      "/database/img/TheCrew/TheCrew3.png"
+    ],
     "jugadores_min": 2,
     "jugadores_max": 5,
     "edad_minima": 10,
@@ -215,7 +275,11 @@
     "descripcion": "Los enanos buscan oro en las profundidades de la mina, pero entre ellos se ocultan saboteadores buscando boicotearlos.",
     "precio": 21000.00,
     "stock": 28,
-    "imagen_url": "https://cf.geekdo-images.com/saboteur__itemrep/img/18-200x150.jpg",
+    "imagenes": [
+      "/database/img/Saboteur/Saboteur1.png",
+      "/database/img/Saboteur/Saboteur2.png",
+      "/database/img/Saboteur/Saboteur3.png"
+    ],
     "jugadores_min": 3,
     "jugadores_max": 10,
     "edad_minima": 8,
@@ -229,7 +293,11 @@
     "descripcion": "Un juego de velocidad visual donde siempre hay un único símbolo idéntico entre dos cartas cualesquiera.",
     "precio": 15000.00,
     "stock": 35,
-    "imagen_url": "https://cf.geekdo-images.com/dobble__itemrep/img/18-200x150.jpg",
+    "imagenes": [
+      "/database/img/Dobble/Dobble1.png",
+      "/database/img/Dobble/Dobble2.png",
+      "/database/img/Dobble/Dobble3.png"
+    ],
     "jugadores_min": 2,
     "jugadores_max": 8,
     "edad_minima": 6,
@@ -243,7 +311,11 @@
     "descripcion": "Construye palabras cruzadas sobre el tablero utilizando fichas con letras de diferentes puntuaciones.",
     "precio": 29000.00,
     "stock": 16,
-    "imagen_url": "https://cf.geekdo-images.com/scrabble__itemrep/img/18-200x150.jpg",
+    "imagenes": [
+      "/database/img/Scrabble/Scrabble1.png",
+      "/database/img/Scrabble/Scrabble2.png",
+      "/database/img/Scrabble/Scrabble3.png"
+    ],
     "jugadores_min": 2,
     "jugadores_max": 4,
     "edad_minima": 10,
@@ -257,7 +329,11 @@
     "descripcion": "Investiga la mansión para descubrir quién cometió el asesinato, con qué arma y en qué habitación.",
     "precio": 35000.00,
     "stock": 13,
-    "imagen_url": "https://cf.geekdo-images.com/clue__itemrep/img/18-200x150.jpg",
+    "imagenes": [
+      "/database/img/Clue/Clue1.png",
+      "/database/img/Clue/Clue2.png",
+      "/database/img/Clue/Clue3.png"
+    ],
     "jugadores_min": 3,
     "jugadores_max": 6,
     "edad_minima": 8,
@@ -271,7 +347,11 @@
     "descripcion": "Crea los hábitats más armoniosos de la región del noroeste del Pacífico y pobla la naturaleza con su fauna.",
     "precio": 59000.00,
     "stock": 7,
-    "imagen_url": "https://cf.geekdo-images.com/cascadia__itemrep/img/18-200x150.jpg",
+    "imagenes": [
+      "/database/img/Cascadia/Cascadia1.png",
+      "/database/img/Cascadia/Cascadia2.png",
+      "/database/img/Cascadia/Cascadia3.png"
+    ],
     "jugadores_min": 1,
     "jugadores_max": 4,
     "edad_minima": 10,

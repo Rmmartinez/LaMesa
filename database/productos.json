@@ -3,7 +3,8 @@
     "id": 1,
     "nombre": "Catan",
     "descripcion": "Los jugadores intentan ser el poder dominante en la isla de Catan construyendo asentamientos, ciudades y caminos.",
-    "precio": 48500.00,
+    "categoria": ["Estrategia"],
+    "precio": 48500.0,
     "stock": 15,
     "imagenes": [
       "/database/img/Catan/Catan1.png",
@@ -21,7 +22,8 @@
     "id": 2,
     "nombre": "Carcassonne",
     "descripcion": "Juego de colocación de fichas donde los jugadores desarrollan el área alrededor de una ciudad medieval.",
-    "precio": 32000.00,
+    "categoria": ["Familiar"],
+    "precio": 32000.0,
     "stock": 20,
     "imagenes": [
       "/database/img/Carcassonne/Carcassonne1.png",
@@ -39,7 +41,8 @@
     "id": 3,
     "nombre": "Codenames (Código Secreto)",
     "descripcion": "Dos jefes de espías compiten para ver quién hace contacto con todos sus agentes secretos primero mediante pistas de una sola palabra.",
-    "precio": 24500.00,
+    "categoria": ["Party"],
+    "precio": 24500.0,
     "stock": 30,
     "imagenes": [
       "/database/img/Codenames/Codenames1.png",
@@ -57,7 +60,8 @@
     "id": 4,
     "nombre": "Ticket to Ride (Aventureros al Tren)",
     "descripcion": "Juego de aventura en tren donde los jugadores conectan ciudades de todo el mapa construyendo rutas ferroviarias.",
-    "precio": 54000.00,
+    "categoria": ["Familiar"],
+    "precio": 54000.0,
     "stock": 10,
     "imagenes": [
       "/database/img/TicketToRide/TicketToRide1.png",
@@ -75,7 +79,8 @@
     "id": 5,
     "nombre": "Pandemic",
     "descripcion": "Un juego cooperativo donde un equipo de especialistas debe detener la propagación de cuatro plagas mortales a nivel mundial.",
-    "precio": 42000.00,
+    "categoria": ["Cooperativo"],
+    "precio": 42000.0,
     "stock": 12,
     "imagenes": [
       "/database/img/Pandemic/Pandemic1.png",
@@ -93,7 +98,8 @@
     "id": 6,
     "nombre": "Dixit",
     "descripcion": "Juego ilustrado de adivinanzas creativas y narración de historias donde las cartas de ensueño guían la imaginación.",
-    "precio": 36500.00,
+    "categoria": ["Party"],
+    "precio": 36500.0,
     "stock": 18,
     "imagenes": [
       "/database/img/Dixit/Dixit1.png",
@@ -111,7 +117,8 @@
     "id": 7,
     "nombre": "7 Wonders",
     "descripcion": "Lidera una de las siete grandes ciudades de la Antigüedad y desarrolla su economía, ciencia, cultura y fuerza militar.",
-    "precio": 51000.00,
+    "categoria": ["Estrategia"],
+    "precio": 51000.0,
     "stock": 8,
     "imagenes": [
       "/database/img/SevenWonders/SevenWonders1.png",
@@ -129,7 +136,8 @@
     "id": 8,
     "nombre": "Azul",
     "descripcion": "Diseña las paredes del Palacio Real de Évora colocando hermosos azulejos decorativos en tu tablero.",
-    "precio": 46000.00,
+    "categoria": ["Estrategia", "Dados"],
+    "precio": 46000.0,
     "stock": 14,
     "imagenes": [
       "/database/img/Azul/Azul1.png",
@@ -147,7 +155,8 @@
     "id": 9,
     "nombre": "Wingspan",
     "descripcion": "Atrae a una amplia variedad de aves fascinantes a tu red de reservas naturales en este juego estratégico de cartas.",
-    "precio": 68000.00,
+    "categoria": ["Estrategia"],
+    "precio": 68000.0,
     "stock": 6,
     "imagenes": [
       "/database/img/Wingspan/Wingspan1.png",
@@ -165,7 +174,8 @@
     "id": 10,
     "nombre": "Exploding Kittens",
     "descripcion": "Una versión muy estratégica y gatuna de la ruleta rusa con cartas explosivas y desactivadores.",
-    "precio": 19500.00,
+    "categoria": ["Cartas"],
+    "precio": 19500.0,
     "stock": 25,
     "imagenes": [
       "/database/img/ExplodingKittens/ExplodingKittens1.png",
@@ -183,7 +193,8 @@
     "id": 11,
     "nombre": "Terraforming Mars",
     "descripcion": "Corporaciones compiten por hacer habitable el planeta rojo elevando la temperatura, el oxígeno y los océanos.",
-    "precio": 72000.00,
+    "categoria": ["Estrategia", "Dados"],
+    "precio": 72000.0,
     "stock": 5,
     "imagenes": [
       "/database/img/TerraformingMars/TerraformingMars1.png",
@@ -201,7 +212,8 @@
     "id": 12,
     "nombre": "Coup",
     "descripcion": "Usa la deducción, el farol y las influencias ocultas para eliminar el poder de tus rivales en un futuro distópico.",
-    "precio": 16000.00,
+    "categoria": ["Deducción"],
+    "precio": 16000.0,
     "stock": 40,
     "imagenes": [
       "/database/img/Coup/Coup1.png",
@@ -219,7 +231,8 @@
     "id": 13,
     "nombre": "Splendor",
     "descripcion": "Conviértete en un mercader del Renacimiento que adquiere minas, medios de transporte y comercios de gemas.",
-    "precio": 39000.00,
+    "categoria": ["Familiar"],
+    "precio": 39000.0,
     "stock": 15,
     "imagenes": [
       "/database/img/Splendor/Splendor1.png",
@@ -237,7 +250,8 @@
     "id": 14,
     "nombre": "King of Tokyo",
     "descripcion": "Controla a un monstruo gigante que lucha por el dominio absoluto y la destrucción de la ciudad de Tokio.",
-    "precio": 38000.00,
+    "categoria": ["Dados"],
+    "precio": 38000.0,
     "stock": 11,
     "imagenes": [
       "/database/img/KingOfTokyo/KingOfTokyo1.png",
@@ -255,7 +269,8 @@
     "id": 15,
     "nombre": "The Crew: Mission Deep Sea",
     "descripcion": "Juego de cartas cooperativo de bazas donde la tripulación se embarca en misiones submarinas desafiantes.",
-    "precio": 22000.00,
+    "categoria": ["Cooperativo"],
+    "precio": 22000.0,
     "stock": 22,
     "imagenes": [
       "/database/img/TheCrew/TheCrew1.png",
@@ -273,7 +288,8 @@
     "id": 16,
     "nombre": "Saboteur",
     "descripcion": "Los enanos buscan oro en las profundidades de la mina, pero entre ellos se ocultan saboteadores buscando boicotearlos.",
-    "precio": 21000.00,
+    "categoria": ["Deducción", "Party"],
+    "precio": 21000.0,
     "stock": 28,
     "imagenes": [
       "/database/img/Saboteur/Saboteur1.png",
@@ -291,7 +307,8 @@
     "id": 17,
     "nombre": "Dobble",
     "descripcion": "Un juego de velocidad visual donde siempre hay un único símbolo idéntico entre dos cartas cualesquiera.",
-    "precio": 15000.00,
+    "categoria": ["Party"],
+    "precio": 15000.0,
     "stock": 35,
     "imagenes": [
       "/database/img/Dobble/Dobble1.png",
@@ -309,7 +326,8 @@
     "id": 18,
     "nombre": "Scrabble",
     "descripcion": "Construye palabras cruzadas sobre el tablero utilizando fichas con letras de diferentes puntuaciones.",
-    "precio": 29000.00,
+    "categoria": ["Palabras", "Party"],
+    "precio": 29000.0,
     "stock": 16,
     "imagenes": [
       "/database/img/Scrabble/Scrabble1.png",
@@ -327,7 +345,8 @@
     "id": 19,
     "nombre": "Clue (Cluedo)",
     "descripcion": "Investiga la mansión para descubrir quién cometió el asesinato, con qué arma y en qué habitación.",
-    "precio": 35000.00,
+    "categoria": ["Deducción"],
+    "precio": 35000.0,
     "stock": 13,
     "imagenes": [
       "/database/img/Clue/Clue1.png",
@@ -345,7 +364,8 @@
     "id": 20,
     "nombre": "Cascadia",
     "descripcion": "Crea los hábitats más armoniosos de la región del noroeste del Pacífico y pobla la naturaleza con su fauna.",
-    "precio": 59000.00,
+    "categoria": ["Familiar"],
+    "precio": 59000.0,
     "stock": 7,
     "imagenes": [
       "/database/img/Cascadia/Cascadia1.png",

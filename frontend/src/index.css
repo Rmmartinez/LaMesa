@@ -1,109 +1,450 @@
+/* ==========================================================================
+   Tema de La Mesa
+   Única paleta de la app. Se importa DESPUÉS de bootstrap.min.css (main.jsx)
+   para pisar sus variables. Usá estas variables o las clases de Bootstrap
+   (btn-primary, text-secondary, bg-light...), nunca colores sueltos.
+   ========================================================================== */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  /* Paleta */
+  --lm-azul-marino: #1f2448; /* principal: header, nav, footer, logo, botones principales */
+  --lm-azul: #2f5da8; /* secundario: enlaces, interactivos, hover, acciones secundarias */
+  --lm-dorado: #f2a900; /* acento: promociones, etiquetas, llamadas de atención */
+  --lm-blanco: #ffffff; /* fondo principal, tarjetas */
+  --lm-gris-claro: #f3f4f6; /* fondos secundarios, contenedores */
+  --lm-gris-oscuro: #333333; /* texto principal y títulos */
+  --lm-gris-medio: #777777; /* texto secundario y metadatos */
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* Mismos colores en formato R, G, B (Bootstrap los usa para transparencias) */
+  --lm-azul-marino-rgb: 31, 36, 72;
+  --lm-azul-rgb: 47, 93, 168;
+  --lm-dorado-rgb: 242, 169, 0;
+  --lm-gris-claro-rgb: 243, 244, 246;
+  --lm-gris-oscuro-rgb: 51, 51, 51;
+  --lm-gris-medio-rgb: 119, 119, 119;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Bordes: gris medio con transparencia (la paleta no trae un gris intermedio) */
+  --lm-borde: rgba(var(--lm-gris-medio-rgb), 0.3);
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
+  /* ---- Bootstrap: colores de tema ---- */
+  --bs-primary: var(--lm-azul-marino);
+  --bs-primary-rgb: var(--lm-azul-marino-rgb);
+  --bs-secondary: var(--lm-azul);
+  --bs-secondary-rgb: var(--lm-azul-rgb);
+  --bs-success: var(--lm-azul);
+  --bs-success-rgb: var(--lm-azul-rgb);
+  --bs-info: var(--lm-azul);
+  --bs-info-rgb: var(--lm-azul-rgb);
+  --bs-warning: var(--lm-dorado);
+  --bs-warning-rgb: var(--lm-dorado-rgb);
+  --bs-danger: var(--lm-dorado);
+  --bs-danger-rgb: var(--lm-dorado-rgb);
+  --bs-light: var(--lm-gris-claro);
+  --bs-light-rgb: var(--lm-gris-claro-rgb);
+  --bs-dark: var(--lm-gris-oscuro);
+  --bs-dark-rgb: var(--lm-gris-oscuro-rgb);
 
-:root[data-bs-theme="dark"] {
-  --text: #9ca3af;
-  --text-h: #f3f4f6;
-  --bg: #16171d;
-  --border: #2e303a;
-  --code-bg: #1f2028;
-  --accent: #c084fc;
-  --accent-bg: rgba(192, 132, 252, 0.15);
-  --accent-border: rgba(192, 132, 252, 0.5);
-  --social-bg: rgba(47, 48, 58, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-}
+  /* Variantes "subtle" (alertas, badges suaves) */
+  --bs-primary-text-emphasis: var(--lm-azul-marino);
+  --bs-primary-bg-subtle: var(--lm-gris-claro);
+  --bs-primary-border-subtle: rgba(var(--lm-azul-marino-rgb), 0.25);
+  --bs-secondary-text-emphasis: var(--lm-azul-marino);
+  --bs-secondary-bg-subtle: rgba(var(--lm-azul-rgb), 0.08);
+  --bs-secondary-border-subtle: rgba(var(--lm-azul-rgb), 0.3);
+  --bs-success-text-emphasis: var(--lm-azul-marino);
+  --bs-success-bg-subtle: rgba(var(--lm-azul-rgb), 0.08);
+  --bs-success-border-subtle: rgba(var(--lm-azul-rgb), 0.3);
+  --bs-info-text-emphasis: var(--lm-azul-marino);
+  --bs-info-bg-subtle: rgba(var(--lm-azul-rgb), 0.08);
+  --bs-info-border-subtle: rgba(var(--lm-azul-rgb), 0.3);
+  --bs-warning-text-emphasis: var(--lm-gris-oscuro);
+  --bs-warning-bg-subtle: rgba(var(--lm-dorado-rgb), 0.12);
+  --bs-warning-border-subtle: rgba(var(--lm-dorado-rgb), 0.5);
+  --bs-danger-text-emphasis: var(--lm-gris-oscuro);
+  --bs-danger-bg-subtle: rgba(var(--lm-dorado-rgb), 0.12);
+  --bs-danger-border-subtle: var(--lm-dorado);
+  --bs-light-text-emphasis: var(--lm-gris-oscuro);
+  --bs-light-bg-subtle: var(--lm-gris-claro);
+  --bs-light-border-subtle: var(--lm-borde);
+  --bs-dark-text-emphasis: var(--lm-gris-oscuro);
+  --bs-dark-bg-subtle: var(--lm-gris-claro);
+  --bs-dark-border-subtle: var(--lm-gris-medio);
 
-#social .button-icon {
-  filter: invert(1) brightness(2);
+  /* ---- Bootstrap: cuerpo, texto y fondos ---- */
+  --bs-body-color: var(--lm-gris-oscuro);
+  --bs-body-color-rgb: var(--lm-gris-oscuro-rgb);
+  --bs-body-bg: var(--lm-blanco);
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-emphasis-color: var(--lm-gris-oscuro);
+  --bs-emphasis-color-rgb: var(--lm-gris-oscuro-rgb);
+  --bs-heading-color: var(--lm-gris-oscuro);
+  --bs-secondary-color: var(--lm-gris-medio);
+  --bs-secondary-color-rgb: var(--lm-gris-medio-rgb);
+  --bs-tertiary-color: var(--lm-gris-medio);
+  --bs-tertiary-color-rgb: var(--lm-gris-medio-rgb);
+  --bs-secondary-bg: var(--lm-gris-claro);
+  --bs-secondary-bg-rgb: var(--lm-gris-claro-rgb);
+  --bs-tertiary-bg: var(--lm-gris-claro);
+  --bs-tertiary-bg-rgb: var(--lm-gris-claro-rgb);
+
+  /* ---- Bootstrap: enlaces, bordes, foco y validación ---- */
+  --bs-link-color: var(--lm-azul);
+  --bs-link-color-rgb: var(--lm-azul-rgb);
+  --bs-link-hover-color: var(--lm-azul-marino);
+  --bs-link-hover-color-rgb: var(--lm-azul-marino-rgb);
+  --bs-border-color: var(--lm-borde);
+  --bs-border-color-translucent: var(--lm-borde);
+  --bs-focus-ring-color: rgba(var(--lm-azul-rgb), 0.25);
+  --bs-form-valid-color: var(--lm-azul);
+  --bs-form-valid-border-color: var(--lm-azul);
+  --bs-form-invalid-color: var(--lm-gris-oscuro);
+  --bs-form-invalid-border-color: var(--lm-dorado);
+  --bs-highlight-bg: rgba(var(--lm-dorado-rgb), 0.25);
 }
 
 body {
   margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
+  background: var(--bs-body-bg);
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+#root {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+main {
+  flex: 1;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+/* El dorado no tiene contraste suficiente como texto sobre blanco:
+   los mensajes de error se escriben en gris oscuro y el dorado queda en el borde. */
+.text-danger,
+.invalid-feedback {
+  color: var(--lm-gris-oscuro) !important;
+}
+.text-warning {
+  color: var(--lm-gris-oscuro) !important;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* ==========================================================================
+   Componentes de Bootstrap que traen el azul por defecto "fijo" en el CSS
+   ========================================================================== */
+
+/* Botones */
+.btn-primary {
+  --bs-btn-color: var(--lm-blanco);
+  --bs-btn-bg: var(--lm-azul-marino);
+  --bs-btn-border-color: var(--lm-azul-marino);
+  --bs-btn-hover-color: var(--lm-blanco);
+  --bs-btn-hover-bg: var(--lm-azul);
+  --bs-btn-hover-border-color: var(--lm-azul);
+  --bs-btn-focus-shadow-rgb: var(--lm-azul-rgb);
+  --bs-btn-active-color: var(--lm-blanco);
+  --bs-btn-active-bg: var(--lm-azul);
+  --bs-btn-active-border-color: var(--lm-azul);
+  --bs-btn-disabled-color: var(--lm-blanco);
+  --bs-btn-disabled-bg: var(--lm-azul-marino);
+  --bs-btn-disabled-border-color: var(--lm-azul-marino);
+}
+
+.btn-secondary,
+.btn-success,
+.btn-info {
+  --bs-btn-color: var(--lm-blanco);
+  --bs-btn-bg: var(--lm-azul);
+  --bs-btn-border-color: var(--lm-azul);
+  --bs-btn-hover-color: var(--lm-blanco);
+  --bs-btn-hover-bg: var(--lm-azul-marino);
+  --bs-btn-hover-border-color: var(--lm-azul-marino);
+  --bs-btn-focus-shadow-rgb: var(--lm-azul-rgb);
+  --bs-btn-active-color: var(--lm-blanco);
+  --bs-btn-active-bg: var(--lm-azul-marino);
+  --bs-btn-active-border-color: var(--lm-azul-marino);
+  --bs-btn-disabled-color: var(--lm-blanco);
+  --bs-btn-disabled-bg: var(--lm-azul);
+  --bs-btn-disabled-border-color: var(--lm-azul);
+}
+
+.btn-warning,
+.btn-danger {
+  --bs-btn-color: var(--lm-azul-marino);
+  --bs-btn-bg: var(--lm-dorado);
+  --bs-btn-border-color: var(--lm-dorado);
+  --bs-btn-hover-color: var(--lm-blanco);
+  --bs-btn-hover-bg: var(--lm-azul-marino);
+  --bs-btn-hover-border-color: var(--lm-azul-marino);
+  --bs-btn-focus-shadow-rgb: var(--lm-dorado-rgb);
+  --bs-btn-active-color: var(--lm-blanco);
+  --bs-btn-active-bg: var(--lm-azul-marino);
+  --bs-btn-active-border-color: var(--lm-azul-marino);
+  --bs-btn-disabled-color: var(--lm-azul-marino);
+  --bs-btn-disabled-bg: var(--lm-dorado);
+  --bs-btn-disabled-border-color: var(--lm-dorado);
+}
+
+.btn-light {
+  --bs-btn-color: var(--lm-gris-oscuro);
+  --bs-btn-bg: var(--lm-gris-claro);
+  --bs-btn-border-color: var(--lm-gris-claro);
+  --bs-btn-hover-color: var(--lm-azul-marino);
+  --bs-btn-hover-bg: var(--lm-blanco);
+  --bs-btn-hover-border-color: var(--lm-borde);
+  --bs-btn-active-color: var(--lm-azul-marino);
+  --bs-btn-active-bg: var(--lm-blanco);
+  --bs-btn-active-border-color: var(--lm-borde);
+}
+
+.btn-dark {
+  --bs-btn-color: var(--lm-blanco);
+  --bs-btn-bg: var(--lm-gris-oscuro);
+  --bs-btn-border-color: var(--lm-gris-oscuro);
+  --bs-btn-hover-color: var(--lm-blanco);
+  --bs-btn-hover-bg: var(--lm-azul-marino);
+  --bs-btn-hover-border-color: var(--lm-azul-marino);
+  --bs-btn-active-color: var(--lm-blanco);
+  --bs-btn-active-bg: var(--lm-azul-marino);
+  --bs-btn-active-border-color: var(--lm-azul-marino);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--lm-azul-marino);
+  --bs-btn-border-color: var(--lm-azul-marino);
+  --bs-btn-hover-color: var(--lm-blanco);
+  --bs-btn-hover-bg: var(--lm-azul-marino);
+  --bs-btn-hover-border-color: var(--lm-azul-marino);
+  --bs-btn-focus-shadow-rgb: var(--lm-azul-marino-rgb);
+  --bs-btn-active-color: var(--lm-blanco);
+  --bs-btn-active-bg: var(--lm-azul-marino);
+  --bs-btn-active-border-color: var(--lm-azul-marino);
+  --bs-btn-disabled-color: var(--lm-azul-marino);
+  --bs-btn-disabled-border-color: var(--lm-azul-marino);
+}
+
+.btn-outline-secondary,
+.btn-outline-success,
+.btn-outline-info {
+  --bs-btn-color: var(--lm-azul);
+  --bs-btn-border-color: var(--lm-azul);
+  --bs-btn-hover-color: var(--lm-blanco);
+  --bs-btn-hover-bg: var(--lm-azul);
+  --bs-btn-hover-border-color: var(--lm-azul);
+  --bs-btn-focus-shadow-rgb: var(--lm-azul-rgb);
+  --bs-btn-active-color: var(--lm-blanco);
+  --bs-btn-active-bg: var(--lm-azul);
+  --bs-btn-active-border-color: var(--lm-azul);
+  --bs-btn-disabled-color: var(--lm-azul);
+  --bs-btn-disabled-border-color: var(--lm-azul);
+}
+
+.btn-outline-warning,
+.btn-outline-danger {
+  --bs-btn-color: var(--lm-gris-oscuro);
+  --bs-btn-border-color: var(--lm-dorado);
+  --bs-btn-hover-color: var(--lm-azul-marino);
+  --bs-btn-hover-bg: var(--lm-dorado);
+  --bs-btn-hover-border-color: var(--lm-dorado);
+  --bs-btn-focus-shadow-rgb: var(--lm-dorado-rgb);
+  --bs-btn-active-color: var(--lm-azul-marino);
+  --bs-btn-active-bg: var(--lm-dorado);
+  --bs-btn-active-border-color: var(--lm-dorado);
+  --bs-btn-disabled-color: var(--lm-gris-oscuro);
+  --bs-btn-disabled-border-color: var(--lm-dorado);
+}
+
+.btn-link {
+  --bs-btn-color: var(--lm-azul);
+  --bs-btn-hover-color: var(--lm-azul-marino);
+  --bs-btn-active-color: var(--lm-azul-marino);
+  --bs-btn-disabled-color: var(--lm-gris-medio);
+}
+
+/* Formularios */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--lm-azul);
+  box-shadow: 0 0 0 0.25rem rgba(var(--lm-azul-rgb), 0.25);
+}
+
+.form-check-input:checked {
+  background-color: var(--lm-azul-marino);
+  border-color: var(--lm-azul-marino);
+}
+
+.form-check-input[type="checkbox"]:indeterminate {
+  background-color: var(--lm-azul-marino);
+  border-color: var(--lm-azul-marino);
+}
+
+.form-range::-webkit-slider-thumb {
+  background-color: var(--lm-azul-marino);
+}
+.form-range::-webkit-slider-thumb:active {
+  background-color: var(--lm-azul);
+}
+.form-range::-moz-range-thumb {
+  background-color: var(--lm-azul-marino);
+}
+.form-range::-moz-range-thumb:active {
+  background-color: var(--lm-azul);
+}
+/* Reglas separadas: si se agrupan, el navegador que no reconoce
+   uno de los pseudo-elementos descarta la regla entera */
+.form-range::-webkit-slider-runnable-track {
+  background-color: var(--lm-gris-claro);
+}
+.form-range::-moz-range-track {
+  background-color: var(--lm-gris-claro);
+}
+
+/* Navegación, listas, paginación, dropdowns, progreso */
+.nav-pills {
+  --bs-nav-pills-link-active-bg: var(--lm-azul-marino);
+}
+.nav {
+  --bs-nav-link-color: var(--lm-azul);
+  --bs-nav-link-hover-color: var(--lm-azul-marino);
+}
+.dropdown-menu {
+  --bs-dropdown-link-active-bg: var(--lm-azul-marino);
+  --bs-dropdown-link-hover-bg: var(--lm-gris-claro);
+}
+.list-group {
+  --bs-list-group-active-bg: var(--lm-azul-marino);
+  --bs-list-group-active-border-color: var(--lm-azul-marino);
+}
+.pagination {
+  --bs-pagination-color: var(--lm-azul);
+  --bs-pagination-hover-color: var(--lm-azul-marino);
+  --bs-pagination-focus-color: var(--lm-azul-marino);
+  --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(var(--lm-azul-rgb), 0.25);
+  --bs-pagination-active-bg: var(--lm-azul-marino);
+  --bs-pagination-active-border-color: var(--lm-azul-marino);
+}
+.progress,
+.progress-stacked {
+  --bs-progress-bar-bg: var(--lm-azul);
+}
+
+/* ==========================================================================
+   Layout: Navbar y Footer
+   ========================================================================== */
+
+.lm-topbar {
+  background: var(--lm-azul-marino);
+  color: var(--lm-blanco);
+  font-size: 0.8rem;
+}
+
+.lm-header {
+  background: var(--lm-blanco);
+  border-bottom: 1px solid var(--lm-borde);
+}
+
+.lm-logo {
+  text-decoration: none;
+}
+.lm-logo-img {
+  height: 56px;
+  width: auto;
+  display: block;
+}
+/* El logo tiene texto oscuro y fondo transparente: sobre el azul marino
+   del footer no se leería, así que ahí va sobre una placa blanca */
+.lm-footer .lm-logo {
+  background: var(--lm-blanco);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+
+.lm-nav-link {
+  color: var(--lm-gris-medio);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+.lm-nav-link:hover {
+  color: var(--lm-azul);
+}
+.lm-nav-link.active {
+  color: var(--lm-azul-marino);
+  font-weight: 600;
+  border-bottom-color: var(--lm-dorado);
+}
+
+.lm-buscador {
+  background: var(--lm-gris-claro);
+  border-color: var(--lm-gris-claro);
+}
+
+.lm-carrito {
+  color: var(--lm-azul-marino);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.lm-carrito:hover {
+  color: var(--lm-azul);
+}
+.lm-carrito-icono {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--lm-borde);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+.lm-carrito-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--lm-dorado);
+  color: var(--lm-azul-marino);
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.lm-footer {
+  background: var(--lm-azul-marino);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.85rem;
+}
+.lm-footer h2,
+.lm-footer h3 {
+  color: var(--lm-blanco);
+}
+.lm-footer a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+}
+.lm-footer a:hover {
+  color: var(--lm-dorado);
+}
+.lm-footer hr {
+  border-color: rgba(255, 255, 255, 0.2);
+  opacity: 1;
+}
+.lm-footer .form-control {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--lm-blanco);
+}
+.lm-footer .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+.lm-footer-legal {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.75rem;
 }

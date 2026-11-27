@@ -1,0 +1,219 @@
+MÓDULO CARRITO - NOTAS DE IMPLEMENTACIÓN (Entrega 1)
+=====================================================
+
+Ubicación
+---------
+Todo el módulo vive en frontend/src/features/carrito/.
+No se modificaron App.jsx, main.jsx, vite.config.js, productos.json ni usuarios.json.
+
+
+API pública del módulo (index.js)
+---------------------------------
+El archivo frontend/src/features/carrito/index.js es la única puerta de entrada para
+código externo a la feature. Expone:
+
+- CarritoProvider
+- useCarrito
+- CarritoPanel
+- CarritoPage, CheckoutPage, CompraConfirmadaPage, MisPedidosPage
+- confirmarPedido, listarPedidos, obtenerPedido, obtenerPedidosUsuario
+
+Ejemplos:
+  import { CarritoProvider } from "./features/carrito";
+  import { CarritoPanel, useCarrito } from "../../features/carrito";
+  import { CarritoPage, CheckoutPage } from "../../features/carrito";
+  import { listarPedidos } from "../../features/carrito";
+
+Regla: adentro de la feature, seguir usando imports directos (../carrito.utils,
+./ItemCarrito, etc.). Importar el index desde una página crearía un ciclo
+(index -> page -> index). Tampoco se usa "export *": el index lista solo lo público.
+Todo lo demás (reducer, validaciones, utils, constantes, useSesion, revalidarCarrito,
+obtenerProductos, crearPedido) es interno y puede cambiar sin aviso.
+
+
+Integración pendiente con el resto del equipo
+----------------------------------------------
+Las rutas /carrito, /checkout y /pedido/:id ya están montadas en AppRouter y apuntan a
+CarritoPage, CheckoutPage y CompraConfirmadaPage. Falta lo siguiente, todo del lado del
+esqueleto compartido:
+
+1) Provider (Diego, App.jsx):
+   import { CarritoProvider } from "./features/carrito";
+   <CarritoProvider><AppRouter /></CarritoProvider>
+   Sin el provider, useCarrito() lanza error.
+
+2) Panel (Diego, Layout.jsx):
+   import { CarritoPanel } from "../../features/carrito";
+   <CarritoPanel abierto={...} onCerrar={...} />
+   Se renderiza una sola vez en el Layout. El panel es fixed, no usa backdrop y se
+   cierra con Escape. No decide su propia apertura.
+
+3) Navbar (Diego):
+   import { useCarrito } from "../../features/carrito";
+   La cantidad sale de useCarrito().totalItems. El botón debe abrir el panel con
+   hover/foco y/o navegar a /carrito con click/tap.
+   Para las tarjetas de producto, agregar(producto, cantidad) devuelve
+   { ok:true } o { ok:false, motivo:"invalido" | "sin-stock" | "precio-invalido" }.
+   Conviene mostrar un mensaje por motivo y no agregar el producto en los tres casos.
+
+4) Ruta /mis-pedidos (opcional):
+   Mientras no exista, los links a MisPedidosPage están quitados de la UI para evitar
+   404. La página queda lista y el preview la sigue mostrando. Si se agrega la ruta,
+   volver a enlazarla.
+
+5) Sesión: useSesion.js es un adaptador TEMPORAL que lee "lamesa:sesion:v1".
+   Al integrar AuthContext, reemplazar su uso por el hook de Diego (useAuth) y devolver
+   el mismo objeto usuario ({ id, nombre, email, rol }).
+
+6) Catálogo: carrito.service.js hace fetch("/database/productos.json") de forma TEMPORAL.
+   Al integrar productos.service de Magui, reemplazar obtenerProductos() por la función
+   getProductoById / getProductos correspondiente, sin cambiar el resto del módulo.
+   El carrito consume: id, nombre, precio, stock, imagenes[], y precio_compra si existe.
+
+7) Admin (Maxi): para el dashboard, importar desde la API pública:
+   import { listarPedidos, obtenerPedido, obtenerPedidosUsuario } from "../features/carrito";
+   Según la ubicación del archivo, ajustar la ruta relativa a features/carrito.
+   confirmarPedido() es la única entrada del checkout; crearPedido() es interno del
+   service (valida y guarda, sin revalidar stock).
+
+
+Modelo de datos
+---------------
+- Item de carrito (snapshot al agregar):
+  { productoId, nombre, precio, imagen_url, stock, cantidad }
+  El campo interno imagen_url se llena con producto.imagenes[0] (o "" si no hay foto).
+- Pedido:
+  { id, usuarioId, items[], subtotal, envio, total, fecha, estado, datosEnvio }
+  items[]: { productoId, nombre, imagen_url, precioUnitario, costoUnitario, cantidad, subtotal }
+- Claves de localStorage:
+  lamesa:carrito:v1   -> array de items
+  lamesa:pedidos:v1   -> array de pedidos
+  lamesa:sesion:v1    -> usuario logueado (provisional)
+
+
+Decisiones funcionales
+----------------------
+- Snapshot: el carrito guarda nombre/precio/imagen al agregar. En checkout se revalida
+  contra el catálogo: se quitan productos inexistentes o sin stock, se ajustan cantidades
+  al stock disponible y se actualizan precios. Los cambios se avisan y se aplican al
+  carrito antes de confirmar.
+- Imágenes: el catálogo entrega imagenes[]; el snapshot guarda la primera en su campo
+  interno imagen_url. Si no hay imagen, ItemCarrito muestra las iniciales del producto.
+- Envío: ENVIO_PROVISIONAL = 0. Se muestra como "Gratis" y queda documentado como
+  provisional. No hay cálculo real de envío en esta entrega.
+- Stock: se valida pero NO se descuenta del JSON (el front no puede escribir archivos).
+  En una entrega con backend, el descuento debe hacerse en la transacción del pedido.
+  Un ítem con stock 0 que haya quedado guardado se muestra como "Sin stock", no permite
+  aumentar la cantidad y el checkout lo elimina con aviso.
+- "Vendidos" NO se guarda en productos.json: se deriva de los pedidos (suma de cantidades
+  por producto) para que el admin lo calcule cuando lo necesite.
+- Precio de costo: costoUnitario sale de producto.precio_compra si existe; si no, usa el
+  precio de venta. Queda listo para el reporte de ganancias del admin.
+- Precio 0 es válido (oferta o producto gratuito). Se distingue de un precio ausente,
+  vacío o no numérico, que sí se rechaza. Si el catálogo trae un precio inválido, el
+  producto se excluye con un aviso (no se asume gratis). Al agregar, agregar() valida
+  ID, stock y precio: con precio inválido devuelve { ok:false, motivo:"precio-invalido" }
+  y no lo incorpora; el reducer repite el guard como defensa.
+- Persistencia: localStorage alcanza para la Entrega 1. Los pedidos quedan en el navegador
+  del usuario (no se comparten entre dispositivos).
+- Sincronización entre pestañas: se escucha el evento "storage" y se reemplaza el carrito
+  completo. Estrategia last-write-wins: si dos pestañas editan a la vez, una puede pisar
+  a la otra. Suficiente para esta entrega.
+- El carrito es público. Checkout, confirmación y mis-pedidos piden login si no hay
+  usuario (defensa extra por si el wrapper RutaPrivada no está montado todavía). La
+  confirmación además verifica que el pedido pertenezca al usuario logueado; si no,
+  muestra "No encontramos ese pedido" sin revelar datos. La página de mis-pedidos queda
+  lista para cuando se agregue su ruta.
+- Checkout carga el carrito desde el contexto/localStorage (no desde location.state),
+  por lo que sobrevive a un refresh o a entrar directo a /checkout.
+- El formulario de checkout valida formato de nombre, email, teléfono (8 a 15 dígitos),
+  dirección, ciudad, provincia y código postal (4 dígitos o CPA), con mensajes inline,
+  aria-invalid/aria-describedby y foco en el primer campo inválido. La validación vive en
+  carrito.validaciones.js y no depende del HTML nativo (form con noValidate).
+- Al confirmar, CheckoutPage delega en confirmarPedido(), que:
+  1) valida la sesión y normaliza/valida los datos de envío (whitelist de campos);
+  2) vuelve a revalidar stock y precios contra el catálogo;
+  3) si hay cambios devuelve { ok:false, motivo:"cambios", items, avisos }, la página
+     actualiza el carrito y pide confirmar de nuevo;
+  4) si todo está bien crea el pedido, vacía el carrito y navega a /pedido/:id.
+- confirmarPedido() devuelve siempre un objeto, sin lanzar errores esperables:
+  { ok:true, pedido }
+  { ok:false, motivo:"datos", errores }
+  { ok:false, motivo:"cambios", items, avisos }
+  { ok:false, motivo:"sin-sesion" }
+  { ok:false, motivo:"vacio" }
+  Los errores inesperados (fetch caído, localStorage lleno) sí se lanzan y la página
+  los muestra como error general.
+- Validación de ítems antes de guardar: productoId válido, sin duplicados, cantidad
+  entero >= 1, cantidad <= stock cuando el ítem trae stock, precio numérico y >= 0.
+  Si la revalidación encuentra un precio inválido o una cantidad inválida, agrega un
+  aviso (precio-invalido / cantidad-invalida) en vez de asumir 0 o 1 en silencio.
+  Los datos de envío se guardan solo con los campos conocidos (nombre, email, telefono,
+  direccion, ciudad, provincia, codigoPostal, notas).
+- Doble submit: un useRef bloquea el segundo click antes del re-render y los fieldset se
+  deshabilitan mientras se confirma.
+
+
+Responsive
+----------
+- Panel flotante: 400px a la derecha en desktop; 100% de ancho en <=576px, con
+  safe-area para notch. Botones "Ir al carrito" y "Finalizar compra" a ancho completo.
+- Carrito y checkout: grilla de 2 columnas en desktop, 1 columna en <=900px.
+- Formulario de checkout: 2 columnas en desktop, 1 columna y botones full-width en <=640px.
+- El panel no bloquea el scroll de la página (no usa backdrop) y se cierra con Escape.
+
+
+Preview de desarrollo (ELIMINAR ANTES DE LA ENTREGA)
+----------------------------------------------------
+Con `npm run dev` en frontend/:
+  http://localhost:5173/carrito-preview.html
+
+El preview incluye su propio catálogo demo (/ y /juegos), botón "Entrar como demo",
+panel, carrito, checkout, confirmación y mis-pedidos, usando MemoryRouter. No toca App.jsx.
+Antes de entregar: borrar frontend/carrito-preview.html y frontend/src/features/carrito/preview/.
+
+
+Migración al backend
+--------------------
+confirmarPedido() es la costura entre la UI y la persistencia. Hoy valida, revalida y
+guarda en localStorage; con API pasa a hacer POST /api/pedidos y las páginas no cambian.
+
+Mapeo sugerido:
+  POST /api/pedidos  { items:[{ productoId, cantidad }], datosEnvio }
+  201 -> { pedido }
+  409 -> { motivo:"cambios", items, avisos }   (stock/precio cambiaron)
+  422 -> { motivo:"datos", errores }           (validación)
+  401 -> { motivo:"sin-sesion" }
+  500 -> { motivo:"error", mensaje }
+
+El servidor debe repetir auth, validación de datos, existencia de productos, stock,
+precio, subtotal, envío, total, costo, descuento de stock e ID. No debe confiar en
+precios, costos ni totales enviados por el cliente. El descuento de stock va en la
+misma transacción que inserta el pedido (SELECT ... FOR UPDATE). Conviene una
+Idempotency-Key por intento de checkout para evitar pedidos duplicados.
+
+listarPedidos() y obtenerPedido() son síncronos hoy; con backend pasan a async y el
+dashboard de Maxi va a necesitar estados de carga y error. La validación del frontend
+es solo UX: la autoridad es el servidor.
+
+
+Limitaciones conocidas / próximos pasos
+---------------------------------------
+- El middleware de /database en vite.config.js solo existe en desarrollo: en `vite build`
+  y `vite preview` el fetch de productos dará 404. Con backend real esto desaparece.
+- Revalidación y persistencia de pedidos son locales; no hay concurrencia real ni
+  autenticación de servidor.
+- Costos: costoUnitario se guarda en el pedido, pero hoy el catálogo no tiene
+  precio_compra y se usa el precio de venta. Revisar el cálculo cuando Maxi integre
+  el dashboard; no se muestra en el carrito.
+- Si se quiere separar el costo del precio, mantener precio_compra fuera del snapshot
+  visible del carrito y tomarlo solo en la revalidación (ya se hace así).
+
+
+Esquema sugerido para el futuro backend (PostgreSQL)
+----------------------------------------------------
+pedidos(id, usuario_id fk, subtotal, envio, total, estado, fecha, datos_envio jsonb)
+pedido_items(pedido_id fk, producto_id fk, nombre, precio_unitario, costo_unitario,
+             cantidad, subtotal)
+El stock se descuenta en la misma transacción que inserta el pedido, con bloqueo
+(SELECT ... FOR UPDATE) para evitar sobreventa.

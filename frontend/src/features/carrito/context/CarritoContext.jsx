@@ -7,6 +7,7 @@ import {
 import { CARRITO_STORAGE_KEY, ENVIO_PROVISIONAL } from "../carrito.constants";
 import {
   aEnteroPositivo,
+  leerCantidad,
   leerPrecioNoNegativo,
   leerStock,
 } from "../carrito.utils";
@@ -60,6 +61,7 @@ export function CarritoProvider({ children }) {
     const productoId = aEnteroPositivo(producto?.id, 0);
     const stock = leerStock(producto?.stock) ?? 0;
     const precio = leerPrecioNoNegativo(producto?.precio);
+    const cantidadSolicitada = leerCantidad(cantidad) ?? 1;
 
     if (!productoId) {
       return { ok: false, motivo: "invalido" };
@@ -73,9 +75,17 @@ export function CarritoProvider({ children }) {
       return { ok: false, motivo: "precio-invalido" };
     }
 
-    dispatch({ type: "AGREGAR", producto, cantidad });
-    return { ok: true };
-  }, []);
+    const cantidadActual =
+      items.find((item) => item.productoId === productoId)?.cantidad ?? 0;
+    const disponible = Math.max(0, stock - cantidadActual);
+
+    if (cantidadSolicitada > disponible) {
+      return { ok: false, motivo: "limite-stock", disponible, stock };
+    }
+
+    dispatch({ type: "AGREGAR", producto, cantidad: cantidadSolicitada });
+    return { ok: true, cantidadAgregada: cantidadSolicitada };
+  }, [items]);
 
   const actualizarCantidad = useCallback((productoId, cantidad) => {
     dispatch({ type: "ACTUALIZAR_CANTIDAD", productoId, cantidad });

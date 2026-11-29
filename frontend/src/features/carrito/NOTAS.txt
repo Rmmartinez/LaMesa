@@ -53,9 +53,11 @@ esqueleto compartido:
    import { useCarrito } from "../../features/carrito";
    La cantidad sale de useCarrito().totalItems. El botón debe abrir el panel con
    hover/foco y/o navegar a /carrito con click/tap.
-   Para las tarjetas de producto, agregar(producto, cantidad) devuelve
-   { ok:true } o { ok:false, motivo:"invalido" | "sin-stock" | "precio-invalido" }.
-   Conviene mostrar un mensaje por motivo y no agregar el producto en los tres casos.
+   Quien consuma agregar(producto, cantidad) debe contemplar:
+   { ok:true, cantidadAgregada } o
+   { ok:false, motivo:"invalido" | "sin-stock" | "precio-invalido" | "limite-stock" }.
+   En el caso limite-stock también se informa disponible y stock. No se modifica el
+   carrito si la cantidad solicitada supera el stock restante; mostrar un aviso adecuado.
 
 4) Ruta /mis-pedidos (opcional):
    Mientras no exista, los links a MisPedidosPage están quitados de la UI para evitar
@@ -130,8 +132,10 @@ Decisiones funcionales
 - Precio 0 es válido (oferta o producto gratuito). Se distingue de un precio ausente,
   vacío o no numérico, que sí se rechaza. Si el catálogo trae un precio inválido, el
   producto se excluye con un aviso (no se asume gratis). Al agregar, agregar() valida
-  ID, stock y precio: con precio inválido devuelve { ok:false, motivo:"precio-invalido" }
-  y no lo incorpora; el reducer repite el guard como defensa.
+  ID, stock, precio y stock restante: con precio inválido devuelve
+  { ok:false, motivo:"precio-invalido" }; si la cantidad excede el stock restante,
+  devuelve { ok:false, motivo:"limite-stock", disponible, stock } y no lo incorpora.
+  El reducer repite las validaciones del producto como defensa.
 - Persistencia: localStorage alcanza para la Entrega 1. Los pedidos quedan en el navegador
   del usuario (no se comparten entre dispositivos).
 - Sincronización entre pestañas: se escucha el evento "storage" y se reemplaza el carrito

@@ -1,10 +1,4 @@
-export const formatearPrecio = (valor) =>
-  valor.toLocaleString("es-AR", {
-    style: "currency",
-    currency: "ARS",
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  });
+export { formatearPrecio } from "../../shared/utils/formato";
 
 export const formatearJugadores = ({ jugadores_min, jugadores_max }) =>
   jugadores_min === jugadores_max

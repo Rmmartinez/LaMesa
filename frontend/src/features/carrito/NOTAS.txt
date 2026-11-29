@@ -201,18 +201,6 @@ Integración en la app
 - /mis-pedidos está declarada en AppRouter.
 
 
-Preview de desarrollo (ELIMINAR ANTES DE LA ENTREGA)
-----------------------------------------------------
-Con `npm run dev` en frontend/:
-  http://localhost:5173/carrito-preview.html
-
-El preview incluye su propio catálogo demo (/ y /juegos), botón "Entrar como demo",
-panel, carrito, checkout, confirmación y mis-pedidos, usando MemoryRouter. No toca App.jsx.
-Usa el tema claro compartido (index.css + Bootstrap); ya no tiene CSS propio ni
-data-bs-theme="dark".
-Antes de entregar: borrar frontend/carrito-preview.html y frontend/src/features/carrito/preview/.
-
-
 Migración al backend
 --------------------
 confirmarPedido() es la costura entre la UI y la persistencia. Hoy valida, revalida y

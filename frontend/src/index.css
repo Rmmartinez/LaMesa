@@ -387,6 +387,10 @@ main {
   text-decoration: none;
   font-weight: 600;
   font-size: 0.9rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
 }
 .lm-carrito:hover {
   color: var(--lm-azul);

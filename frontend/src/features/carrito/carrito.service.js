@@ -17,25 +17,13 @@ import {
 } from "./carrito.validaciones";
 import { getProductos } from "../../shared/api/getJsonData";
 
-async function obtenerProductos() {
-  // TODO: cuando getJsonData agregue cache: "no-store" y valide el array,
-  // esta función puede devolver getProductos() directamente.
-  const datos = await getProductos();
-
-  if (!Array.isArray(datos)) {
-    throw new Error("El catálogo de productos llegó en un formato inesperado.");
-  }
-
-  return datos;
-}
-
 function costoDelProducto(producto, precio) {
   const costo = Number(producto?.precio_compra);
   return Number.isFinite(costo) && costo >= 0 ? costo : precio;
 }
 
 export async function revalidarCarrito(items) {
-  const productos = await obtenerProductos();
+  const productos = await getProductos();
   const indice = new Map(
     productos.map((producto) => [aEnteroPositivo(producto?.id, 0), producto]),
   );

@@ -1,5 +1,8 @@
 import { Routes, Route } from "react-router";
 import Layout from "../shared/components/Layout";
+import RutaPrivada from "./RutaPrivada";
+import RutaAdmin from "./RutaAdmin";
+import RutaSoloInvitado from "./RutaSoloInvitado";
 
 // Productos
 import InicioPage from "../features/productos/pages/InicioPage";
@@ -34,23 +37,31 @@ function AppRouter() {
         <Route path="juegos" element={<CatalogoPage />} />
         <Route path="juegos/:id" element={<DetalleProductoPage />} />
 
-        {/* Usuarios */}
-        <Route path="login" element={<LoginPage />} />
-        <Route path="registro" element={<RegistroPage />} />
+        {/* Usuarios: solo sin sesión */}
+        <Route element={<RutaSoloInvitado />}>
+          <Route path="login" element={<LoginPage />} />
+          <Route path="registro" element={<RegistroPage />} />
+        </Route>
 
         {/* Compras */}
         <Route path="carrito" element={<CarritoPage />} />
-        <Route path="checkout" element={<CheckoutPage />} />
-        <Route path="pedido/:id" element={<CompraConfirmadaPage />} />
 
-        {/* Administración */}
-        <Route path="admin" element={<DashboardPage />} />
-        <Route path="admin/productos" element={<ProductosAdminPage />} />
-        <Route path="admin/productos/nuevo" element={<ProductoFormPage />} />
-        <Route
-          path="admin/productos/:id/editar"
-          element={<ProductoFormPage />}
-        />
+        {/* Compras: solo con sesión */}
+        <Route element={<RutaPrivada />}>
+          <Route path="checkout" element={<CheckoutPage />} />
+          <Route path="pedido/:id" element={<CompraConfirmadaPage />} />
+        </Route>
+
+        {/* Administración: solo admin */}
+        <Route element={<RutaAdmin />}>
+          <Route path="admin" element={<DashboardPage />} />
+          <Route path="admin/productos" element={<ProductosAdminPage />} />
+          <Route path="admin/productos/nuevo" element={<ProductoFormPage />} />
+          <Route
+            path="admin/productos/:id/editar"
+            element={<ProductoFormPage />}
+          />
+        </Route>
 
         {/* Página no encontrada */}
         <Route path="*" element={<NoEncontradaPage />} />

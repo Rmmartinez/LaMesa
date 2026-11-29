@@ -5,13 +5,16 @@ import { Link, useParams } from "react-router";
 import GaleriaProducto from "../components/GaleriaProducto";
 import { getProductoById } from "../productos.service";
 import {formatearDuracion, formatearJugadores, formatearPrecio} from "../formato";
+import { useCarrito } from "../../carrito/context/useCarrito";
 import "./DetalleProductoPage.css";
 
 function DetalleProductoPage() {
   const { id } = useParams();
+  const { agregar } = useCarrito();
   const [producto, setProducto] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
+  const [aviso, setAviso] = useState(null);
 
   useEffect(() => {
     getProductoById(id)
@@ -47,8 +50,29 @@ function DetalleProductoPage() {
 
   const hayStock = producto.stock > 0;
 
-  // TODO: (con el colo): reemplazar por agregarAlCarrito(producto) de useCarrito()
-  const agregarAlCarrito = () => console.log("Agregar al carrito:", producto);
+  function agregarAlCarrito() {
+    const resultado = agregar(producto, 1);
+
+    if (resultado.ok) {
+      setAviso({
+        tipo: "success",
+        texto: `Agregaste ${producto.nombre} al carrito.`,
+      });
+      return;
+    }
+
+    const mensajes = {
+      "sin-stock": "No hay stock disponible de este juego.",
+      "precio-invalido": "El precio de este juego no es válido.",
+      invalido: "No pudimos agregar este juego al carrito.",
+    };
+
+    setAviso({
+      tipo: "warning",
+      texto:
+        mensajes[resultado.motivo] ?? "No pudimos agregar este juego al carrito.",
+    });
+  }
 
   return (
     <div className="container py-4">
@@ -132,6 +156,15 @@ function DetalleProductoPage() {
           >
             Agregar al carrito
           </button>
+
+          {aviso && (
+            <div
+              className={`alert alert-${aviso.tipo} mt-3 mb-0`}
+              role="status"
+            >
+              {aviso.texto}
+            </div>
+          )}
 
           <section className="detalle__descripcion">
             <h2>Detalles</h2>

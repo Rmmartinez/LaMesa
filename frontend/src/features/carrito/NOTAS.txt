@@ -190,6 +190,17 @@ Migración visual
 - Se reemplazó btn-outline-light por btn-outline-secondary (visible sobre claro).
 
 
+Integración en la app
+---------------------
+- CarritoProvider se monta en App.jsx, envolviendo AppRouter.
+- Layout.jsx maneja el estado del panel y monta CarritoPanel una sola vez.
+- Navbar.jsx usa useCarrito(): el botón "Carrito" abre el panel y el badge
+  muestra totalItems.
+- DetalleProductoPage agrega con agregar(producto, 1) y muestra un aviso inline
+  (agregado, sin stock o precio inválido).
+- /mis-pedidos está declarada en AppRouter.
+
+
 Preview de desarrollo (ELIMINAR ANTES DE LA ENTREGA)
 ----------------------------------------------------
 Con `npm run dev` en frontend/:

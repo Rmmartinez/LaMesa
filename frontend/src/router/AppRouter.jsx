@@ -21,11 +21,14 @@ import MisPedidosPage from "../features/carrito/pages/MisPedidosPage";
 
 // Admin
 import DashboardPage from "../features/admin/pages/DashboardPage";
+import AnaliticasPage from "../features/admin/pages/AnaliticasPage";
 import ProductosAdminPage from "../features/admin/pages/ProductosAdminPage";
 import ProductoFormPage from "../features/admin/pages/ProductoFormPage";
 
 // Shared
 import NoEncontradaPage from "../shared/pages/NoEncontradaPage";
+import UserAdminPage from "../features/admin/pages/UserAdminPage";
+import UserFormPage from "../features/admin/pages/UserFormPage";
 
 function AppRouter() {
   return (
@@ -54,15 +57,16 @@ function AppRouter() {
           <Route path="mis-pedidos" element={<MisPedidosPage />} />
         </Route>
 
-        {/* Administración: solo admin */}
+        {/* Administración */}
         <Route element={<RutaAdmin />}>
-          <Route path="admin" element={<DashboardPage />} />
-          <Route path="admin/productos" element={<ProductosAdminPage />} />
-          <Route path="admin/productos/nuevo" element={<ProductoFormPage />} />
-          <Route
-            path="admin/productos/:id/editar"
-            element={<ProductoFormPage />}
-          />
+          <Route path="admin" element={<DashboardPage />}>
+            <Route index element={<AnaliticasPage />} />
+            <Route path="productos" element={<ProductosAdminPage />} />
+            <Route path="productos/nuevo" element={<ProductoFormPage />} />
+            <Route path="productos/:id/editar" element={<ProductoFormPage />} />
+            <Route path="usuarios" element={<UserAdminPage />} />
+            <Route path="usuarios/:id/editar" element={<UserFormPage />} />
+          </Route>
         </Route>
 
         {/* Página no encontrada */}

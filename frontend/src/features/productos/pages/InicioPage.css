@@ -1,0 +1,105 @@
+/* Hero */
+.inicio-hero {
+  padding: 3.5rem 0;
+  background: var(--lm-gris-claro);
+}
+
+.inicio-hero__titulo {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--lm-azul-marino);
+}
+
+.inicio-hero__bajada {
+  max-width: 36rem;
+  margin-bottom: 2rem;
+  color: var(--lm-gris-medio);
+}
+
+/* Buscador rápido */
+.inicio-buscador {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  max-width: 52rem;
+  padding: 1.5rem;
+  background: var(--lm-blanco);
+  border: 1px solid var(--lm-borde);
+  border-radius: 0.75rem;
+}
+
+.inicio-buscador__campo {
+  flex: 1 1 14rem;
+}
+
+.inicio-buscador__campo label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--lm-gris-oscuro);
+}
+
+.inicio-buscador__boton {
+  flex: 0 0 auto;
+  padding: 0.45rem 1.5rem;
+  font-weight: 600;
+}
+
+@media (max-width: 575.98px) {
+  .inicio-buscador__boton {
+    flex-basis: 100%;
+  }
+}
+
+/* Títulos de sección */
+.inicio-seccion__titulo {
+  margin-bottom: 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--lm-azul-marino);
+}
+
+.inicio-ver-todos {
+  color: var(--lm-azul);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.inicio-ver-todos:hover {
+  text-decoration: underline;
+}
+
+/* Categorías */
+.inicio-categorias {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 1rem;
+}
+
+.inicio-categoria {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.25rem;
+  background: var(--lm-blanco);
+  border: 1px solid var(--lm-borde);
+  border-radius: 0.75rem;
+  text-decoration: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.inicio-categoria:hover {
+  border-color: var(--lm-azul);
+  box-shadow: 0 4px 12px rgba(var(--lm-azul-marino-rgb), 0.1);
+}
+
+.inicio-categoria__nombre {
+  font-weight: 600;
+  color: var(--lm-azul-marino);
+}
+
+.inicio-categoria__cantidad {
+  font-size: 0.85rem;
+  color: var(--lm-gris-medio);
+}

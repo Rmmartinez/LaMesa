@@ -2,6 +2,7 @@ import { startTransition } from "react";
 import { Link, NavLink, useNavigate } from "react-router";
 import logo from "../../assets/img/logo.png";
 import { useAuth } from "../../features/auth/context/useAuth";
+import { useCarrito } from "../../features/carrito/context/useCarrito";
 
 export function Logo() {
   return (
@@ -11,8 +12,9 @@ export function Logo() {
   );
 }
 
-function Navbar() {
+function Navbar({ onAbrirCarrito }) {
   const { usuario, estaLogueado, esAdmin, logout } = useAuth();
+  const { totalItems } = useCarrito();
   const navigate = useNavigate();
 
   // La navegación y el cierre de sesión se aplican juntos (en la misma
@@ -60,9 +62,12 @@ function Navbar() {
             />
           </form>
 
-          <Link
-            to="/carrito"
+          <button
+            type="button"
             className="lm-carrito d-flex align-items-center gap-2 ms-auto ms-md-0"
+            onClick={onAbrirCarrito}
+            aria-label="Abrir carrito"
+            aria-haspopup="dialog"
           >
             <span className="lm-carrito-icono">
               <svg
@@ -77,10 +82,10 @@ function Navbar() {
                 <path d="M6 7h12l-1 13H7L6 7Z" />
                 <path d="M9 7a3 3 0 0 1 6 0" />
               </svg>
-              <span className="lm-carrito-badge">0</span>
+              <span className="lm-carrito-badge">{totalItems}</span>
             </span>
             Carrito
-          </Link>
+          </button>
 
           {estaLogueado ? (
             <div className="d-flex align-items-center gap-3">

@@ -17,6 +17,7 @@ import RegistroPage from "../features/auth/pages/RegistroPage";
 import CarritoPage from "../features/carrito/pages/CarritoPage";
 import CheckoutPage from "../features/carrito/pages/CheckoutPage";
 import CompraConfirmadaPage from "../features/carrito/pages/CompraConfirmadaPage";
+import MisPedidosPage from "../features/carrito/pages/MisPedidosPage";
 
 // Admin
 import DashboardPage from "../features/admin/pages/DashboardPage";
@@ -50,6 +51,7 @@ function AppRouter() {
         <Route element={<RutaPrivada />}>
           <Route path="checkout" element={<CheckoutPage />} />
           <Route path="pedido/:id" element={<CompraConfirmadaPage />} />
+          <Route path="mis-pedidos" element={<MisPedidosPage />} />
         </Route>
 
         {/* Administración: solo admin */}

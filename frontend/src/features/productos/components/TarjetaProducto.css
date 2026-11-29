@@ -1,0 +1,60 @@
+.tarjeta-producto {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--lm-blanco);
+  border-bottom: 3px solid var(--lm-azul-marino);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.tarjeta-producto:hover {
+  box-shadow: 0 6px 18px rgba(var(--lm-azul-marino-rgb), 0.15);
+  transform: translateY(-2px);
+}
+
+.tarjeta-producto__imagen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  padding: 1.5rem;
+}
+
+.tarjeta-producto__imagen img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+
+.tarjeta-producto__info {
+  flex: 1;
+  padding: 1.25rem 1.5rem;
+  background: var(--lm-gris-claro);
+  color: inherit;
+  text-decoration: none;
+}
+
+.tarjeta-producto__nombre {
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--lm-azul-marino);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tarjeta-producto:hover .tarjeta-producto__nombre {
+  color: var(--lm-azul);
+}
+
+
+
+.tarjeta-producto__precio {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--lm-azul-marino);
+}

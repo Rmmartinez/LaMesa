@@ -18,7 +18,7 @@ function UserAdminPage() {
   }, []);
 
   return (
-    <div>
+    <div className="container py-4">
       <TablaUsuarios usuarios={usuarios}></TablaUsuarios>
     </div>
   );

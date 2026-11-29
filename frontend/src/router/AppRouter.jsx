@@ -58,13 +58,15 @@ function AppRouter() {
         </Route>
 
         {/* Administración */}
-        <Route path="admin" element={<DashboardPage />}>
-          <Route index element={<AnaliticasPage />} />
-          <Route path="productos" element={<ProductosAdminPage />} />
-          <Route path="productos/nuevo" element={<ProductoFormPage />} />
-          <Route path="productos/:id/editar" element={<ProductoFormPage />} />
-          <Route path="usuarios" element={<UserAdminPage />} />
-          <Route path="usuarios/:id/editar" element={<UserFormPage />} />
+        <Route element={<RutaAdmin />}>
+          <Route path="admin" element={<DashboardPage />}>
+            <Route index element={<AnaliticasPage />} />
+            <Route path="productos" element={<ProductosAdminPage />} />
+            <Route path="productos/nuevo" element={<ProductoFormPage />} />
+            <Route path="productos/:id/editar" element={<ProductoFormPage />} />
+            <Route path="usuarios" element={<UserAdminPage />} />
+            <Route path="usuarios/:id/editar" element={<UserFormPage />} />
+          </Route>
         </Route>
 
         {/* Página no encontrada */}

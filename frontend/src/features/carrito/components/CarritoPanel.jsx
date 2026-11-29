@@ -70,7 +70,7 @@ export default function CarritoPanel({ abierto = false, onCerrar }) {
         </h2>
         <button
           type="button"
-          className="btn-close"
+          className="btn-close btn-close-white"
           onClick={cerrar}
           aria-label="Cerrar carrito"
         />

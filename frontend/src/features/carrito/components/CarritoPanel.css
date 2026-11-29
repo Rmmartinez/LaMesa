@@ -3,6 +3,22 @@
   --bs-offcanvas-width: min(400px, 100%);
 }
 
+.carrito-panel .offcanvas-header {
+  color: var(--lm-blanco);
+  background-color: var(--lm-azul-marino);
+}
+
+.carrito-panel .offcanvas-title {
+  color: var(--lm-blanco);
+}
+
+.carrito-panel .btn-close {
+  --bs-btn-close-opacity: 1;
+  --bs-btn-close-hover-opacity: 0.8;
+  --bs-btn-close-focus-shadow: 0 0 0 0.25rem
+    rgba(var(--lm-dorado-rgb), 0.5);
+}
+
 @media (max-width: 576px) {
   .carrito-panel {
     --bs-offcanvas-width: 100%;

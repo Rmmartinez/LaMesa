@@ -2,7 +2,6 @@ import { Link } from "react-router";
 import { useCarrito } from "../context/useCarrito";
 import ItemCarrito from "../components/ItemCarrito";
 import ResumenCarrito from "../components/ResumenCarrito";
-import "./carritoPages.css";
 
 export default function CarritoPage() {
   const { items, envio, actualizarCantidad, eliminar, vaciar } = useCarrito();
@@ -12,14 +11,24 @@ export default function CarritoPage() {
   }
 
   return (
-    <div className="carrito-pagina">
-      <header className="carrito-pagina__cabecera">
+    <div className="container py-4">
+      <nav aria-label="breadcrumb">
+        <ol className="breadcrumb small">
+          <li className="breadcrumb-item">
+            <Link to="/juegos" className="text-decoration-none">
+              Catálogo
+            </Link>
+          </li>
+          <li className="breadcrumb-item active" aria-current="page">
+            Carrito
+          </li>
+        </ol>
+      </nav>
+
+      <header className="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
         <div>
-          <p className="carrito-pagina__migas">
-            <Link to="/juegos">Catálogo</Link> / Carrito
-          </p>
-          <h1>Tu carrito</h1>
-          <p className="carrito-pagina__subtitulo">
+          <h1 className="fw-bold text-primary mb-2">Tu carrito</h1>
+          <p className="text-secondary mb-0">
             Revisá los juegos elegidos antes de finalizar la compra.
           </p>
         </div>
@@ -36,39 +45,45 @@ export default function CarritoPage() {
       </header>
 
       {items.length === 0 ? (
-        <section className="carrito-vacio">
-          <h2>Tu carrito está vacío</h2>
-          <p>Todavía no agregaste ningún juego. ¡Mirá el catálogo!</p>
+        <section className="border rounded-3 bg-light text-center p-5">
+          <h2 className="h4">Tu carrito está vacío</h2>
+          <p className="text-secondary">
+            Todavía no agregaste ningún juego. ¡Mirá el catálogo!
+          </p>
           <Link className="btn btn-primary" to="/juegos">
             Ver catálogo
           </Link>
         </section>
       ) : (
-        <div className="carrito-layout">
-          <section className="carrito-lista" aria-label="Productos en el carrito">
-            {items.map((item) => (
-              <ItemCarrito
-                key={item.productoId}
-                item={item}
-                onCambiarCantidad={actualizarCantidad}
-                onEliminar={eliminar}
-              />
-            ))}
+        <div className="row g-4">
+          <section className="col-lg-8" aria-label="Productos en el carrito">
+            <div className="d-flex flex-column gap-3">
+              {items.map((item) => (
+                <ItemCarrito
+                  key={item.productoId}
+                  item={item}
+                  onCambiarCantidad={actualizarCantidad}
+                  onEliminar={eliminar}
+                />
+              ))}
+            </div>
           </section>
 
-          <div className="carrito-layout__resumen">
-            <ResumenCarrito
-              items={items}
-              envio={envio}
-              nota="Envío sin cargo por tiempo limitado (valor provisional)."
-            >
-              <Link className="btn btn-primary" to="/checkout">
-                Ir al checkout
-              </Link>
-              <Link className="btn btn-outline-light" to="/juegos">
-                Seguir comprando
-              </Link>
-            </ResumenCarrito>
+          <div className="col-lg-4">
+            <div className="sticky-lg-top">
+              <ResumenCarrito
+                items={items}
+                envio={envio}
+                nota="Envío sin cargo por tiempo limitado (valor provisional)."
+              >
+                <Link className="btn btn-primary" to="/checkout">
+                  Ir al checkout
+                </Link>
+                <Link className="btn btn-outline-secondary" to="/juegos">
+                  Seguir comprando
+                </Link>
+              </ResumenCarrito>
+            </div>
           </div>
         </div>
       )}

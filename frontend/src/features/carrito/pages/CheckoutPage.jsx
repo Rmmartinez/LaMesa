@@ -12,7 +12,6 @@ import {
 import { formatearPrecio } from "../carrito.utils";
 import ItemCarrito from "../components/ItemCarrito";
 import ResumenCarrito from "../components/ResumenCarrito";
-import "./carritoPages.css";
 
 function textoAviso(aviso) {
   switch (aviso.tipo) {
@@ -37,9 +36,9 @@ function ListaAvisos({ avisos }) {
   if (!avisos || avisos.length === 0) return null;
 
   return (
-    <div className="carrito-avisos" role="status">
-      <h2>Revisá estos cambios</h2>
-      <ul>
+    <div className="alert alert-warning" role="status">
+      <h2 className="h6">Revisá estos cambios</h2>
+      <ul className="mb-0">
         {avisos.map((aviso, indice) => (
           <li key={`${aviso.tipo}-${aviso.productoId}-${indice}`}>
             {textoAviso(aviso)}
@@ -225,16 +224,20 @@ export default function CheckoutPage() {
 
   if (!usuario) {
     return (
-      <div className="carrito-pagina">
-        <section className="carrito-vacio">
-          <h1>Necesitás iniciar sesión</h1>
-          <p>Para finalizar la compra tenés que ingresar a tu cuenta.</p>
-          <Link className="btn btn-primary" to="/login">
-            Iniciar sesión
-          </Link>
-          <Link className="btn btn-outline-light" to="/carrito">
-            Volver al carrito
-          </Link>
+      <div className="container py-4">
+        <section className="border rounded-3 bg-light text-center p-5">
+          <h1 className="h4">Necesitás iniciar sesión</h1>
+          <p className="text-secondary">
+            Para finalizar la compra tenés que ingresar a tu cuenta.
+          </p>
+          <div className="d-flex flex-wrap justify-content-center gap-2">
+            <Link className="btn btn-primary" to="/login">
+              Iniciar sesión
+            </Link>
+            <Link className="btn btn-outline-secondary" to="/carrito">
+              Volver al carrito
+            </Link>
+          </div>
         </section>
       </div>
     );
@@ -242,11 +245,11 @@ export default function CheckoutPage() {
 
   if (items.length === 0) {
     return (
-      <div className="carrito-pagina">
+      <div className="container py-4">
         <ListaAvisos avisos={avisos} />
-        <section className="carrito-vacio">
-          <h1>Tu carrito está vacío</h1>
-          <p>
+        <section className="border rounded-3 bg-light text-center p-5">
+          <h1 className="h4">Tu carrito está vacío</h1>
+          <p className="text-secondary">
             {avisos.length > 0
               ? "Quitamos los productos que ya no están disponibles."
               : "Agregá juegos al carrito para poder finalizar la compra."}
@@ -264,37 +267,48 @@ export default function CheckoutPage() {
     !cargando && !errorValidacion && itemsVisibles.length > 0;
 
   return (
-    <div className="carrito-pagina">
-      <header className="carrito-pagina__cabecera">
-        <div>
-          <p className="carrito-pagina__migas">
-            <Link to="/juegos">Catálogo</Link> /{" "}
-            <Link to="/carrito">Carrito</Link> /
+    <div className="container py-4">
+      <nav aria-label="breadcrumb">
+        <ol className="breadcrumb small">
+          <li className="breadcrumb-item">
+            <Link to="/juegos" className="text-decoration-none">
+              Catálogo
+            </Link>
+          </li>
+          <li className="breadcrumb-item">
+            <Link to="/carrito" className="text-decoration-none">
+              Carrito
+            </Link>
+          </li>
+          <li className="breadcrumb-item active" aria-current="page">
             Checkout
-          </p>
-          <h1>Finalizar compra</h1>
-          <p className="carrito-pagina__subtitulo">
-            Completá tus datos y confirmá el pedido. Revalidamos stock y precios
-            al momento de comprar.
-          </p>
-        </div>
+          </li>
+        </ol>
+      </nav>
+
+      <header className="mb-4">
+        <h1 className="fw-bold text-primary mb-2">Finalizar compra</h1>
+        <p className="text-secondary mb-0">
+          Completá tus datos y confirmá el pedido. Revalidamos stock y precios
+          al momento de comprar.
+        </p>
       </header>
 
       {errorPedido && (
-        <div className="carrito-error" role="alert">
+        <div className="alert alert-danger" role="alert">
           {errorPedido}
         </div>
       )}
 
       <ListaAvisos avisos={avisos} />
 
-      <div className="carrito-layout">
-        <form className="carrito-form" onSubmit={alConfirmar} noValidate>
-          <fieldset disabled={enviando}>
-            <legend>Datos de contacto</legend>
-            <div className="carrito-form__grilla">
-              <div className="carrito-form__campo carrito-form__campo--ancho">
-                <label htmlFor="checkout-nombre">Nombre y apellido</label>
+      <div className="row g-4">
+        <form className="col-lg-7 vstack gap-4" onSubmit={alConfirmar} noValidate>
+          <fieldset className="border rounded-3 p-3" disabled={enviando}>
+            <legend className="float-none w-auto px-2 fs-6 fw-semibold">Datos de contacto</legend>
+            <div className="row g-3">
+              <div className="col-12">
+                <label className="form-label" htmlFor="checkout-nombre">Nombre y apellido</label>
                 <input
                   id="checkout-nombre"
                   className={`form-control${errores.nombre ? " is-invalid" : ""}`}
@@ -313,7 +327,7 @@ export default function CheckoutPage() {
                 />
                 {errores.nombre && (
                   <p
-                    className="carrito-form__error"
+                    className="invalid-feedback d-block"
                     id="checkout-nombre-error"
                     role="alert"
                   >
@@ -322,8 +336,8 @@ export default function CheckoutPage() {
                 )}
               </div>
 
-              <div className="carrito-form__campo">
-                <label htmlFor="checkout-email">Email</label>
+              <div className="col-12 col-md-6">
+                <label className="form-label" htmlFor="checkout-email">Email</label>
                 <input
                   id="checkout-email"
                   className={`form-control${errores.email ? " is-invalid" : ""}`}
@@ -342,7 +356,7 @@ export default function CheckoutPage() {
                 />
                 {errores.email && (
                   <p
-                    className="carrito-form__error"
+                    className="invalid-feedback d-block"
                     id="checkout-email-error"
                     role="alert"
                   >
@@ -351,8 +365,8 @@ export default function CheckoutPage() {
                 )}
               </div>
 
-              <div className="carrito-form__campo">
-                <label htmlFor="checkout-telefono">Teléfono</label>
+              <div className="col-12 col-md-6">
+                <label className="form-label" htmlFor="checkout-telefono">Teléfono</label>
                 <input
                   id="checkout-telefono"
                   className={`form-control${errores.telefono ? " is-invalid" : ""}`}
@@ -371,7 +385,7 @@ export default function CheckoutPage() {
                 />
                 {errores.telefono && (
                   <p
-                    className="carrito-form__error"
+                    className="invalid-feedback d-block"
                     id="checkout-telefono-error"
                     role="alert"
                   >
@@ -382,11 +396,11 @@ export default function CheckoutPage() {
             </div>
           </fieldset>
 
-          <fieldset disabled={enviando}>
-            <legend>Dirección de envío</legend>
-            <div className="carrito-form__grilla">
-              <div className="carrito-form__campo carrito-form__campo--ancho">
-                <label htmlFor="checkout-direccion">Dirección</label>
+          <fieldset className="border rounded-3 p-3" disabled={enviando}>
+            <legend className="float-none w-auto px-2 fs-6 fw-semibold">Dirección de envío</legend>
+            <div className="row g-3">
+              <div className="col-12">
+                <label className="form-label" htmlFor="checkout-direccion">Dirección</label>
                 <input
                   id="checkout-direccion"
                   className={`form-control${errores.direccion ? " is-invalid" : ""}`}
@@ -405,7 +419,7 @@ export default function CheckoutPage() {
                 />
                 {errores.direccion && (
                   <p
-                    className="carrito-form__error"
+                    className="invalid-feedback d-block"
                     id="checkout-direccion-error"
                     role="alert"
                   >
@@ -414,8 +428,8 @@ export default function CheckoutPage() {
                 )}
               </div>
 
-              <div className="carrito-form__campo">
-                <label htmlFor="checkout-ciudad">Ciudad</label>
+              <div className="col-12 col-md-6">
+                <label className="form-label" htmlFor="checkout-ciudad">Ciudad</label>
                 <input
                   id="checkout-ciudad"
                   className={`form-control${errores.ciudad ? " is-invalid" : ""}`}
@@ -434,7 +448,7 @@ export default function CheckoutPage() {
                 />
                 {errores.ciudad && (
                   <p
-                    className="carrito-form__error"
+                    className="invalid-feedback d-block"
                     id="checkout-ciudad-error"
                     role="alert"
                   >
@@ -443,8 +457,8 @@ export default function CheckoutPage() {
                 )}
               </div>
 
-              <div className="carrito-form__campo">
-                <label htmlFor="checkout-provincia">Provincia</label>
+              <div className="col-12 col-md-6">
+                <label className="form-label" htmlFor="checkout-provincia">Provincia</label>
                 <input
                   id="checkout-provincia"
                   className={`form-control${errores.provincia ? " is-invalid" : ""}`}
@@ -463,7 +477,7 @@ export default function CheckoutPage() {
                 />
                 {errores.provincia && (
                   <p
-                    className="carrito-form__error"
+                    className="invalid-feedback d-block"
                     id="checkout-provincia-error"
                     role="alert"
                   >
@@ -472,8 +486,8 @@ export default function CheckoutPage() {
                 )}
               </div>
 
-              <div className="carrito-form__campo">
-                <label htmlFor="checkout-codigo-postal">Código postal</label>
+              <div className="col-12 col-md-6">
+                <label className="form-label" htmlFor="checkout-codigo-postal">Código postal</label>
                 <input
                   id="checkout-codigo-postal"
                   className={`form-control${errores.codigoPostal ? " is-invalid" : ""}`}
@@ -494,7 +508,7 @@ export default function CheckoutPage() {
                 />
                 {errores.codigoPostal && (
                   <p
-                    className="carrito-form__error"
+                    className="invalid-feedback d-block"
                     id="checkout-codigo-postal-error"
                     role="alert"
                   >
@@ -503,8 +517,8 @@ export default function CheckoutPage() {
                 )}
               </div>
 
-              <div className="carrito-form__campo carrito-form__campo--ancho">
-                <label htmlFor="checkout-notas">
+              <div className="col-12">
+                <label className="form-label" htmlFor="checkout-notas">
                   Notas para la entrega (opcional)
                 </label>
                 <textarea
@@ -523,7 +537,7 @@ export default function CheckoutPage() {
                 />
                 {errores.notas && (
                   <p
-                    className="carrito-form__error"
+                    className="invalid-feedback d-block"
                     id="checkout-notas-error"
                     role="alert"
                   >
@@ -534,7 +548,7 @@ export default function CheckoutPage() {
             </div>
           </fieldset>
 
-          <div className="carrito-form__acciones">
+          <div className="d-grid gap-2">
             <button
               type="submit"
               className="btn btn-primary"
@@ -543,77 +557,89 @@ export default function CheckoutPage() {
               {enviando ? "Confirmando pedido…" : "Confirmar compra"}
             </button>
             {enviando ? (
-              <button type="button" className="btn btn-outline-light" disabled>
+              <button
+                type="button"
+                className="btn btn-outline-secondary"
+                disabled
+              >
                 Volver al carrito
               </button>
             ) : (
-              <Link className="btn btn-outline-light" to="/carrito">
+              <Link className="btn btn-outline-secondary" to="/carrito">
                 Volver al carrito
               </Link>
             )}
           </div>
         </form>
 
-        <div className="carrito-layout__resumen">
-          <section
-            className="carrito-lista"
-            aria-label="Productos a comprar"
-          >
-            {cargando && (
-              <p className="carrito-estado" role="status">
-                <span
-                  className="spinner-border spinner-border-sm"
-                  aria-hidden="true"
-                />{" "}
-                Validando stock y precios…
-              </p>
-            )}
-
-            {errorValidacion && (
-              <div className="carrito-error" role="alert">
-                <p>{errorValidacion}</p>
-                <button
-                  type="button"
-                  className="btn btn-outline-light btn-sm"
-                  onClick={alReintentar}
+        <div className="col-lg-5">
+          <div className="d-flex flex-column gap-3">
+            <section
+              className="d-flex flex-column gap-3"
+              aria-label="Productos a comprar"
+            >
+              {cargando && (
+                <p
+                  className="text-secondary d-flex align-items-center gap-2"
+                  role="status"
                 >
-                  Reintentar
-                </button>
-              </div>
-            )}
+                  <span
+                    className="spinner-border spinner-border-sm"
+                    aria-hidden="true"
+                  />{" "}
+                  Validando stock y precios…
+                </p>
+              )}
 
-            {!cargando &&
-              !errorValidacion &&
-              itemsVisibles.length === 0 && (
-                <div className="carrito-error" role="alert">
-                  Ninguno de los productos del carrito está disponible.
-                  <Link className="carrito-pagina__enlace" to="/carrito">
-                    Revisar carrito
-                  </Link>
+              {errorValidacion && (
+                <div className="alert alert-danger" role="alert">
+                  <p className="mb-2">{errorValidacion}</p>
+                  <button
+                    type="button"
+                    className="btn btn-outline-secondary btn-sm"
+                    onClick={alReintentar}
+                  >
+                    Reintentar
+                  </button>
                 </div>
               )}
 
-            {itemsVisibles.map((item) => (
-              <ItemCarrito
-                key={item.productoId}
-                item={item}
-                compacto
-                soloLectura
-              />
-            ))}
+              {!cargando &&
+                !errorValidacion &&
+                itemsVisibles.length === 0 && (
+                  <div className="alert alert-danger" role="alert">
+                    Ninguno de los productos del carrito está disponible.{" "}
+                    <Link className="alert-link" to="/carrito">
+                      Revisar carrito
+                    </Link>
+                  </div>
+                )}
 
-            {!cargando && !errorValidacion && itemsVisibles.length > 0 && (
-              <Link className="carrito-pagina__enlace" to="/carrito">
-                Editar cantidades en el carrito
-              </Link>
-            )}
-          </section>
+              {itemsVisibles.map((item) => (
+                <ItemCarrito
+                  key={item.productoId}
+                  item={item}
+                  compacto
+                  soloLectura
+                />
+              ))}
 
-          <ResumenCarrito
-            items={itemsVisibles}
-            envio={envio}
-            nota="El envío es sin cargo por tiempo limitado (valor provisional)."
-          />
+              {!cargando && !errorValidacion && itemsVisibles.length > 0 && (
+                <Link
+                  className="link-secondary text-decoration-none"
+                  to="/carrito"
+                >
+                  Editar cantidades en el carrito
+                </Link>
+              )}
+            </section>
+
+            <ResumenCarrito
+              items={itemsVisibles}
+              envio={envio}
+              nota="El envío es sin cargo por tiempo limitado (valor provisional)."
+            />
+          </div>
         </div>
       </div>
     </div>

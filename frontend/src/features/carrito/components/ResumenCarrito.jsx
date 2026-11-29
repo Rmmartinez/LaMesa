@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { formatearPrecio } from "../carrito.utils";
-import "./ResumenCarrito.css";
 
 export default function ResumenCarrito({
   items = [],
@@ -24,31 +23,37 @@ export default function ResumenCarrito({
 
   return (
     <section
-      className={`resumen-carrito${compacto ? " resumen-carrito--compacto" : ""}`}
+      className={compacto ? "" : "card"}
       aria-label="Resumen de compra"
     >
-      <h2 className="resumen-carrito__titulo">Resumen de compra</h2>
+      <div className={compacto ? "" : "card-body"}>
+        <h2 className="h6 fw-semibold mb-3">Resumen de compra</h2>
 
-      <dl className="resumen-carrito__filas">
-        <div>
-          <dt>
-            {totalItems === 1 ? "1 artículo" : `${totalItems} artículos`}
-          </dt>
-          <dd>{formatearPrecio(subtotal)}</dd>
-        </div>
-        <div>
-          <dt>Envío</dt>
-          <dd>{Number(envio) > 0 ? formatearPrecio(envio) : "Gratis"}</dd>
-        </div>
-        <div className="resumen-carrito__total">
-          <dt>Total</dt>
-          <dd>{formatearPrecio(total)}</dd>
-        </div>
-      </dl>
+        <dl className="mb-0">
+          <div className="d-flex justify-content-between gap-3 mb-2">
+            <dt className="fw-normal text-secondary">
+              {totalItems === 1 ? "1 artículo" : `${totalItems} artículos`}
+            </dt>
+            <dd className="mb-0">{formatearPrecio(subtotal)}</dd>
+          </div>
 
-      {nota && <p className="resumen-carrito__nota">{nota}</p>}
+          <div className="d-flex justify-content-between gap-3 mb-2">
+            <dt className="fw-normal text-secondary">Envío</dt>
+            <dd className="mb-0">
+              {Number(envio) > 0 ? formatearPrecio(envio) : "Gratis"}
+            </dd>
+          </div>
 
-      {children && <div className="resumen-carrito__acciones">{children}</div>}
+          <div className="d-flex justify-content-between gap-3 border-top pt-2 mt-2 fw-bold">
+            <dt className="mb-0">Total</dt>
+            <dd className="mb-0">{formatearPrecio(total)}</dd>
+          </div>
+        </dl>
+
+        {nota && <p className="small text-secondary mt-3 mb-0">{nota}</p>}
+
+        {children && <div className="d-grid gap-2 mt-3">{children}</div>}
+      </div>
     </section>
   );
 }

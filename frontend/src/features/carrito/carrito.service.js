@@ -15,19 +15,12 @@ import {
   tieneErrores,
   validarDatosCheckout,
 } from "./carrito.validaciones";
-
-const URL_PRODUCTOS = "/database/productos.json";
+import { getProductos } from "../../shared/api/getJsonData";
 
 async function obtenerProductos() {
-  const respuesta = await fetch(URL_PRODUCTOS, { cache: "no-store" });
-
-  if (!respuesta.ok) {
-    throw new Error(
-      `No pudimos cargar el catálogo de productos (${respuesta.status}).`,
-    );
-  }
-
-  const datos = await respuesta.json();
+  // TODO: cuando getJsonData agregue cache: "no-store" y valide el array,
+  // esta función puede devolver getProductos() directamente.
+  const datos = await getProductos();
 
   if (!Array.isArray(datos)) {
     throw new Error("El catálogo de productos llegó en un formato inesperado.");

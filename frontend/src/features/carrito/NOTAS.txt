@@ -5,6 +5,7 @@ Ubicación
 ---------
 Todo el módulo vive en frontend/src/features/carrito/.
 No se modificaron App.jsx, main.jsx, vite.config.js, productos.json ni usuarios.json.
+Sí se tocó productos/formato.js únicamente para reexportar formatearPrecio desde shared.
 
 
 API pública del módulo (index.js)
@@ -65,16 +66,31 @@ esqueleto compartido:
    Al integrar AuthContext, reemplazar su uso por el hook de Diego (useAuth) y devolver
    el mismo objeto usuario ({ id, nombre, email, rol }).
 
-6) Catálogo: carrito.service.js hace fetch("/database/productos.json") de forma TEMPORAL.
-   Al integrar productos.service de Magui, reemplazar obtenerProductos() por la función
-   getProductoById / getProductos correspondiente, sin cambiar el resto del módulo.
-   El carrito consume: id, nombre, precio, stock, imagenes[], y precio_compra si existe.
+6) Catálogo: carrito.service.js usa getProductos() de shared/api/getJsonData.js.
+   El carrito consume: id, nombre, precio, stock, imagenes[] y precio_compra si existe
+   (hoy el catálogo no trae precio_compra). Mantiene un chequeo local de Array.isArray
+   hasta que getJsonData lo valide. Pendiente en shared: cache "no-store", signal,
+   validación de array y errores con recurso/status (ver TODOs en el archivo).
 
 7) Admin (Maxi): para el dashboard, importar desde la API pública:
    import { listarPedidos, obtenerPedido, obtenerPedidosUsuario } from "../features/carrito";
    Según la ubicación del archivo, ajustar la ruta relativa a features/carrito.
    confirmarPedido() es la única entrada del checkout; crearPedido() es interno del
    service (valida y guarda, sin revalidar stock).
+
+
+Contrato compartido con productos
+---------------------------------
+- productos.service.js ya usa getProductos() de shared/api/getJsonData.js.
+- Shape del producto: { id, nombre, descripcion, categoria[], precio, stock,
+  imagenes[], jugadores_min, jugadores_max, edad_minima, duracion_minima,
+  duracion_maxima, destacado }.
+- No existe precio_compra: costoUnitario usa el precio de venta hasta que el
+  catálogo lo agregue.
+- formatearPrecio vive en shared/utils/formato.js. productos/formato.js y
+  carrito.utils.js lo reexportan para no duplicar el formato.
+- DetalleProductoPage todavía tiene un TODO para llamar a agregar() de
+  useCarrito(). No se conecta hasta que App.jsx monte CarritoProvider.
 
 
 Modelo de datos
@@ -109,6 +125,8 @@ Decisiones funcionales
   por producto) para que el admin lo calcule cuando lo necesite.
 - Precio de costo: costoUnitario sale de producto.precio_compra si existe; si no, usa el
   precio de venta. Queda listo para el reporte de ganancias del admin.
+- Formato de precios: una sola implementación en shared/utils/formato.js; tolera strings
+  y valores inválidos (los convierte a 0). No cambia el formato de números válidos.
 - Precio 0 es válido (oferta o producto gratuito). Se distingue de un precio ausente,
   vacío o no numérico, que sí se rechaza. Si el catálogo trae un precio inválido, el
   producto se excluye con un aviso (no se asume gratis). Al agregar, agregar() valida
@@ -156,11 +174,20 @@ Decisiones funcionales
 
 Responsive
 ----------
-- Panel flotante: 400px a la derecha en desktop; 100% de ancho en <=576px, con
-  safe-area para notch. Botones "Ir al carrito" y "Finalizar compra" a ancho completo.
-- Carrito y checkout: grilla de 2 columnas en desktop, 1 columna en <=900px.
-- Formulario de checkout: 2 columnas en desktop, 1 columna y botones full-width en <=640px.
-- El panel no bloquea el scroll de la página (no usa backdrop) y se cierra con Escape.
+- Panel: Offcanvas de Bootstrap (API JS) con backdrop:false y scroll:true.
+  400px a la derecha en desktop; 100% en <=576px, con safe-area para notch.
+  No bloquea el scroll de la página y se cierra con Escape.
+- Carrito y checkout: Bootstrap grid; 2 columnas en desktop (col-lg), 1 columna
+  en pantallas menores.
+- Formulario de checkout: 2 columnas en md+, 1 columna en mobile; botones full-width.
+
+
+Migración visual
+----------------
+- El carrito usa el tema global (index.css + Bootstrap 5.3). Se eliminó la paleta
+  oscura/violeta y los CSS propios de ítems, resumen y páginas.
+- Queda CarritoPanel.css solo con z-index, ancho y safe-area.
+- Se reemplazó btn-outline-light por btn-outline-secondary (visible sobre claro).
 
 
 Preview de desarrollo (ELIMINAR ANTES DE LA ENTREGA)
@@ -170,6 +197,8 @@ Con `npm run dev` en frontend/:
 
 El preview incluye su propio catálogo demo (/ y /juegos), botón "Entrar como demo",
 panel, carrito, checkout, confirmación y mis-pedidos, usando MemoryRouter. No toca App.jsx.
+Usa el tema claro compartido (index.css + Bootstrap); ya no tiene CSS propio ni
+data-bs-theme="dark".
 Antes de entregar: borrar frontend/carrito-preview.html y frontend/src/features/carrito/preview/.
 
 
@@ -201,6 +230,8 @@ Limitaciones conocidas / próximos pasos
 ---------------------------------------
 - El middleware de /database en vite.config.js solo existe en desarrollo: en `vite build`
   y `vite preview` el fetch de productos dará 404. Con backend real esto desaparece.
+- getJsonData todavía no usa cache "no-store" ni valida que la respuesta sea un array;
+  el carrito mantiene la validación local y deja los TODOs en shared.
 - Revalidación y persistencia de pedidos son locales; no hay concurrencia real ni
   autenticación de servidor.
 - Costos: costoUnitario se guarda en el pedido, pero hoy el catálogo no tiene

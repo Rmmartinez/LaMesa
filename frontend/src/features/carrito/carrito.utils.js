@@ -1,19 +1,9 @@
-const formatoMoneda = new Intl.NumberFormat("es-AR", {
-  style: "currency",
-  currency: "ARS",
-  minimumFractionDigits: 0,
-  maximumFractionDigits: 0,
-});
+export { formatearPrecio } from "../../shared/utils/formato";
 
 const formatoFecha = new Intl.DateTimeFormat("es-AR", {
   dateStyle: "long",
   timeStyle: "short",
 });
-
-export function formatearPrecio(valor) {
-  const numero = Number(valor);
-  return formatoMoneda.format(Number.isFinite(numero) ? numero : 0);
-}
 
 export function formatearFecha(iso) {
   const fecha = new Date(iso);

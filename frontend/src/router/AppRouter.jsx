@@ -1,23 +1,27 @@
 import { Routes, Route } from "react-router";
-import Layout from "../shared/components/Layout";
+import Layout from "../layout/Layout";
 import RutaPrivada from "./RutaPrivada";
 import RutaAdmin from "./RutaAdmin";
 import RutaSoloInvitado from "./RutaSoloInvitado";
 
 // Productos
-import InicioPage from "../features/productos/pages/InicioPage";
-import CatalogoPage from "../features/productos/pages/CatalogoPage";
-import DetalleProductoPage from "../features/productos/pages/DetalleProductoPage";
+import {
+  InicioPage,
+  CatalogoPage,
+  DetalleProductoPage,
+} from "../features/productos";
 
 // Auth
 import LoginPage from "../features/auth/pages/LoginPage";
 import RegistroPage from "../features/auth/pages/RegistroPage";
 
 // Carrito
-import CarritoPage from "../features/carrito/pages/CarritoPage";
-import CheckoutPage from "../features/carrito/pages/CheckoutPage";
-import CompraConfirmadaPage from "../features/carrito/pages/CompraConfirmadaPage";
-import MisPedidosPage from "../features/carrito/pages/MisPedidosPage";
+import {
+  CarritoPage,
+  CheckoutPage,
+  CompraConfirmadaPage,
+  MisPedidosPage,
+} from "../features/carrito";
 
 // Admin
 import DashboardPage from "../features/admin/pages/DashboardPage";

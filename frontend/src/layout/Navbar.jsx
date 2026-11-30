@@ -1,8 +1,8 @@
 import { startTransition } from "react";
 import { Link, NavLink, useNavigate } from "react-router";
-import logo from "../../assets/img/logo.png";
-import { useAuth } from "../../features/auth/context/useAuth";
-import { useCarrito } from "../../features/carrito/context/useCarrito";
+import logo from "../assets/img/logo.png";
+import { useAuth } from "../features/auth/context/useAuth";
+import { useCarrito } from "../features/carrito";
 
 export function Logo() {
   return (

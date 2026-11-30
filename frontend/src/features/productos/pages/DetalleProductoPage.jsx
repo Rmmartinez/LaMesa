@@ -5,7 +5,7 @@ import { Link, useParams } from "react-router";
 import GaleriaProducto from "../components/GaleriaProducto";
 import { getProductoById } from "../productos.service";
 import {formatearDuracion, formatearJugadores, formatearPrecio} from "../formato";
-import { useCarrito } from "../../carrito/context/useCarrito";
+import { useCarrito } from "../../carrito";
 import "./DetalleProductoPage.css";
 
 function DetalleProductoPage() {

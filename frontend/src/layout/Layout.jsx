@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Outlet } from "react-router";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
-import CarritoPanel from "../../features/carrito/components/CarritoPanel";
+import { CarritoPanel } from "../features/carrito";
 
 function Layout() {
   const [panelAbierto, setPanelAbierto] = useState(false);

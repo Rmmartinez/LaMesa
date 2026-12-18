@@ -3,6 +3,10 @@ import Layout from "../layout/Layout";
 import RutaPrivada from "./RutaPrivada";
 import RutaAdmin from "./RutaAdmin";
 import RutaSoloInvitado from "./RutaSoloInvitado";
+import ScrollToTop from "../shared/components/ScrollToTop";
+// Institucional
+import NosotrosPage from "../features/institucional/pages/NosotrosPage";
+import ComoComprarPage from "../features/institucional/pages/ComoComprarPage";
 
 // Productos
 import {
@@ -36,47 +40,56 @@ import UserFormPage from "../features/admin/pages/UserFormPage";
 
 function AppRouter() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        {/* Inicio */}
-        <Route index element={<InicioPage />} />
+    <>
+      <ScrollToTop />
+      <Routes>
+        <Route element={<Layout />}>
+          {/* Inicio */}
+          <Route index element={<InicioPage />} />
 
-        {/* Juegos */}
-        <Route path="juegos" element={<CatalogoPage />} />
-        <Route path="juegos/:id" element={<DetalleProductoPage />} />
+          {/* Juegos */}
+          <Route path="juegos" element={<CatalogoPage />} />
+          <Route path="juegos/:id" element={<DetalleProductoPage />} />
 
-        {/* Usuarios: solo sin sesión */}
-        <Route element={<RutaSoloInvitado />}>
-          <Route path="login" element={<LoginPage />} />
-          <Route path="registro" element={<RegistroPage />} />
-        </Route>
-
-        {/* Compras */}
-        <Route path="carrito" element={<CarritoPage />} />
-
-        {/* Compras: solo con sesión */}
-        <Route element={<RutaPrivada />}>
-          <Route path="checkout" element={<CheckoutPage />} />
-          <Route path="pedido/:id" element={<CompraConfirmadaPage />} />
-          <Route path="mis-pedidos" element={<MisPedidosPage />} />
-        </Route>
-
-        {/* Administración */}
-        <Route element={<RutaAdmin />}>
-          <Route path="admin" element={<DashboardPage />}>
-            <Route index element={<AnaliticasPage />} />
-            <Route path="productos" element={<ProductosAdminPage />} />
-            <Route path="productos/nuevo" element={<ProductoFormPage />} />
-            <Route path="productos/:id/editar" element={<ProductoFormPage />} />
-            <Route path="usuarios" element={<UserAdminPage />} />
-            <Route path="usuarios/:id/editar" element={<UserFormPage />} />
+          {/* Usuarios: solo sin sesión */}
+          <Route element={<RutaSoloInvitado />}>
+            <Route path="login" element={<LoginPage />} />
+            <Route path="registro" element={<RegistroPage />} />
           </Route>
-        </Route>
 
-        {/* Página no encontrada */}
-        <Route path="*" element={<NoEncontradaPage />} />
-      </Route>
-    </Routes>
+          {/* Compras */}
+          <Route path="carrito" element={<CarritoPage />} />
+
+          {/* Compras: solo con sesión */}
+          <Route element={<RutaPrivada />}>
+            <Route path="checkout" element={<CheckoutPage />} />
+            <Route path="pedido/:id" element={<CompraConfirmadaPage />} />
+            <Route path="mis-pedidos" element={<MisPedidosPage />} />
+          </Route>
+
+          {/* Administración */}
+          <Route element={<RutaAdmin />}>
+            <Route path="admin" element={<DashboardPage />}>
+              <Route index element={<AnaliticasPage />} />
+              <Route path="productos" element={<ProductosAdminPage />} />
+              <Route path="productos/nuevo" element={<ProductoFormPage />} />
+              <Route
+                path="productos/:id/editar"
+                element={<ProductoFormPage />}
+              />
+              <Route path="usuarios" element={<UserAdminPage />} />
+              <Route path="usuarios/:id/editar" element={<UserFormPage />} />
+            </Route>
+          </Route>
+
+          <Route path="nosotros" element={<NosotrosPage />} />
+          <Route path="como-comprar" element={<ComoComprarPage />} />
+
+          {/* Página no encontrada */}
+          <Route path="*" element={<NoEncontradaPage />} />
+        </Route>
+      </Routes>
+    </>
   );
 }
 

@@ -345,6 +345,71 @@ main {
   border-bottom: 1px solid var(--lm-borde);
 }
 
+/* Primera fila del encabezado */
+.lm-header-main {
+  min-height: 90px;
+}
+
+.lm-header-main .lm-logo {
+  flex-shrink: 0;
+}
+
+/* Menú desplegable de cuenta */
+.lm-cuenta {
+  position: relative;
+  flex-shrink: 0;
+}
+.lm-cuenta-trigger {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--lm-azul-marino);
+  font: inherit;
+  cursor: pointer;
+}
+
+.lm-cuenta-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 1000;
+  min-width: 190px;
+  padding: 8px 0;
+  background: var(--lm-blanco);
+  border: 1px solid var(--lm-borde);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.lm-cuenta-menu a,
+.lm-cuenta-menu button {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  border: 0;
+  background: none;
+  color: var(--lm-gris-medio);
+  text-align: left;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    padding-left 0.2s ease;
+}
+
+.lm-cuenta-menu a:hover,
+.lm-cuenta-menu button:hover {
+  background: #eaf0f7;
+  color: var(--lm-azul-marino);
+  font-weight: 600;
+  padding-left: 20px;
+}
+
 .lm-logo {
   text-decoration: none;
 }
@@ -418,6 +483,117 @@ main {
   font-weight: 700;
   display: grid;
   place-items: center;
+}
+
+/* Cuenta del menú móvil: oculta en escritorio */
+.lm-menu-cuenta {
+  display: none;
+}
+
+/* Botón hamburguesa: oculto en escritorio */
+.lm-menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.lm-menu-toggle span {
+  display: block;
+  width: 23px;
+  height: 2px;
+  margin: 5px 0;
+  background: var(--lm-azul-marino);
+  border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+  /* Primera fila */
+  .lm-header-main {
+    flex-wrap: wrap;
+    gap: 12px !important;
+  }
+
+  /* Logo y controles superiores */
+  .lm-header-main .lm-logo {
+    margin-right: auto;
+  }
+
+  /* Ocultar cuenta de escritorio */
+  .lm-cuenta-desktop {
+    display: none;
+  }
+
+  /* Hamburguesa visible */
+  .lm-menu-toggle {
+    display: block;
+  }
+
+  /* Buscador debajo del logo y controles */
+  .lm-header-main form {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  /* Menú móvil */
+  .lm-nav-row {
+    display: none;
+  }
+
+  .lm-nav-row.lm-nav-row-open {
+    display: block;
+  }
+
+  .lm-nav-row nav {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 16px !important;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  /* Cuenta dentro del menú móvil */
+  .lm-menu-cuenta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+    padding-top: 16px;
+    margin-top: 4px;
+    border-top: 1px solid var(--lm-borde);
+  }
+
+  .lm-menu-cuenta a,
+  .lm-menu-cuenta button {
+    color: var(--lm-gris-medio);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+
+  .lm-menu-cuenta button {
+    border: 0;
+    background: none;
+    padding: 0;
+  }
+
+  .lm-menu-saludo {
+    color: var(--lm-azul-marino);
+    font-weight: 600;
+  }
+  /* Carrito: mostrar solamente el ícono */
+  .lm-carrito {
+    font-size: 0;
+  }
+
+  .lm-carrito-icono {
+    font-size: initial;
+  }
+  .lm-carrito,
+  .lm-menu-toggle {
+    flex-shrink: 0;
+  }
 }
 
 .lm-footer {

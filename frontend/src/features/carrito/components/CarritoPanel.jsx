@@ -48,6 +48,17 @@ export default function CarritoPanel({ abierto = false, onCerrar }) {
     else instancia.hide();
   }, [abierto]);
 
+  useEffect(() => {
+    if (!abierto) return undefined;
+
+    function alPresionarTecla(e) {
+      if (e.key === "Escape") onCerrarRef.current?.();
+    }
+
+    document.addEventListener("keydown", alPresionarTecla);
+    return () => document.removeEventListener("keydown", alPresionarTecla);
+  }, [abierto]);
+
   function cerrar() {
     onCerrar?.();
   }

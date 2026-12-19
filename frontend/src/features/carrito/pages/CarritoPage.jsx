@@ -77,7 +77,7 @@ export default function CarritoPage() {
                 nota="Envío sin cargo por tiempo limitado (valor provisional)."
               >
                 <Link className="btn btn-primary" to="/checkout">
-                  Ir al checkout
+                  Finalizar compra
                 </Link>
                 <Link className="btn btn-outline-secondary" to="/juegos">
                   Seguir comprando

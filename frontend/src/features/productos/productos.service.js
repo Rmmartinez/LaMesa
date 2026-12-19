@@ -21,11 +21,43 @@ export const OPCIONES_JUGADORES = [
   { valor: "5", texto: "5 o más", min: 5, max: Infinity },
 ];
 
-// filtros = { categorias: [], jugadores: [], edad: number|null, duracion: number|null }
+export function normalizarTexto(texto) {
+  return String(texto ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+export function coincideBusqueda(producto, termino) {
+  const buscado = normalizarTexto(termino);
+  if (!buscado) return true;
+
+  const campos = [producto?.nombre, ...(producto?.categoria ?? [])];
+  return campos.some((campo) => normalizarTexto(campo).includes(buscado));
+}
+
+export function buscarProductos(productos, termino, limite = Infinity) {
+  if (!normalizarTexto(termino)) return [];
+  const encontrados = (Array.isArray(productos) ? productos : []).filter(
+    (producto) => coincideBusqueda(producto, termino),
+  );
+  return limite === Infinity ? encontrados : encontrados.slice(0, limite);
+}
+
+// filtros = { categorias: [], jugadores: [], edad: number|null, duracion: number|null, busqueda: string }
 export function filtrarProductos(productos, filtros) {
-  const { categorias = [], jugadores = [], edad, duracion } = filtros;
+  const {
+    categorias = [],
+    jugadores = [],
+    edad,
+    duracion,
+    busqueda = "",
+  } = filtros;
 
   return productos.filter((p) => {
+    if (!coincideBusqueda(p, busqueda)) return false;
+
     if (categorias.length && !categorias.some((c) => p.categoria.includes(c))) {
       return false;
     }

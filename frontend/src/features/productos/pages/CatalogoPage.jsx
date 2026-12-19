@@ -20,6 +20,7 @@ function leerFiltros(params) {
     jugadores: leerLista(params, "jugadores"),
     edad: leerNumero(params, "edad"),
     duracion: leerNumero(params, "duracion"),
+    busqueda: (params.get("busqueda") ?? "").trim(),
   };
 }
 
@@ -31,6 +32,7 @@ function filtrosAParams(filtros) {
     params.set("jugadores", filtros.jugadores.join(","));
   if (filtros.edad) params.set("edad", filtros.edad);
   if (filtros.duracion) params.set("duracion", filtros.duracion);
+  if (filtros.busqueda) params.set("busqueda", filtros.busqueda);
   return params;
 }
 
@@ -122,7 +124,9 @@ function CatalogoPage() {
             {filtrados.length === 0 ? (
               <div className="text-center py-5">
                 <p className="text-secondary">
-                  No hay juegos que cumplan con esos filtros.
+                  {filtros.busqueda
+                    ? `No hay juegos que coincidan con "${filtros.busqueda}" y los filtros seleccionados.`
+                    : "No hay juegos que cumplan con esos filtros."}
                 </p>
                 <button
                   type="button"

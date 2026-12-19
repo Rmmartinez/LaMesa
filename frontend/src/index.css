@@ -442,9 +442,134 @@ main {
   border-bottom-color: var(--lm-dorado);
 }
 
+.lm-buscador-form {
+  min-width: 0;
+}
+
+.lm-buscador-campo {
+  position: relative;
+}
+
 .lm-buscador {
   background: var(--lm-gris-claro);
   border-color: var(--lm-gris-claro);
+  padding-right: 2.75rem;
+}
+
+.lm-buscador-btn {
+  position: absolute;
+  top: 50%;
+  right: 0.25rem;
+  transform: translateY(-50%);
+  width: 2.1rem;
+  height: 2.1rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--lm-azul-marino);
+  cursor: pointer;
+}
+
+.lm-buscador-btn:hover {
+  background: rgba(var(--lm-azul-rgb), 0.1);
+  color: var(--lm-azul);
+}
+
+.lm-buscador-btn:focus-visible {
+  outline: 2px solid var(--lm-azul);
+  outline-offset: 1px;
+}
+
+.lm-buscador-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 1050;
+  background: var(--lm-blanco);
+  border: 1px solid var(--lm-borde);
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(var(--lm-azul-marino-rgb), 0.15);
+  overflow: hidden;
+}
+
+.lm-buscador-estado {
+  padding: 0.85rem 1rem;
+  color: var(--lm-gris-medio);
+  font-size: 0.85rem;
+}
+
+.lm-buscador-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  color: var(--lm-gris-oscuro);
+  text-decoration: none;
+}
+
+.lm-buscador-item:hover,
+.lm-buscador-item-activo {
+  background: var(--lm-gris-claro);
+  color: var(--lm-gris-oscuro);
+}
+
+.lm-buscador-item-img {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 6px;
+  background: var(--lm-gris-claro);
+}
+
+.lm-buscador-item-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.lm-buscador-item-nombre {
+  color: var(--lm-azul-marino);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lm-buscador-item-meta {
+  color: var(--lm-gris-medio);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lm-buscador-item-precio {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lm-buscador-ver-todos {
+  display: block;
+  padding: 0.6rem 0.75rem;
+  border-top: 1px solid var(--lm-borde);
+  color: var(--lm-azul);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.lm-buscador-ver-todos:hover {
+  background: var(--lm-gris-claro);
+  color: var(--lm-azul-marino);
 }
 
 .lm-carrito {
@@ -610,6 +735,18 @@ main {
   text-decoration: none;
 }
 .lm-footer a:hover {
+  color: var(--lm-dorado);
+}
+.lm-footer .lm-footer-enlace {
+  color: rgba(255, 255, 255, 0.85);
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.lm-footer .lm-footer-enlace:hover {
   color: var(--lm-dorado);
 }
 .lm-footer hr {

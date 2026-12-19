@@ -1,7 +1,19 @@
+import { useState } from "react";
 import { Link } from "react-router";
 import Logo from "./Logo";
+import ModalEnConstruccion from "../shared/components/ModalEnConstruccion";
+
+const enlacesAyuda = [
+  "Medios de pago",
+  "Envíos y retiros",
+  "Cambios y devoluciones",
+];
+
+const enlacesLegales = ["Términos y condiciones", "Privacidad"];
 
 function Footer() {
+  const [seccionEnConstruccion, setSeccionEnConstruccion] = useState(null);
+
   return (
     <footer className="lm-footer mt-5">
       <div className="container py-5">
@@ -34,15 +46,17 @@ function Footer() {
           <div className="col-6 col-md-3 col-lg-2">
             <h3 className="h6 fw-bold">Ayuda</h3>
             <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
-              <li>
-                <Link to="/como-comprar#pagos">Medios de pago</Link>
-              </li>
-              <li>
-                <Link to="/como-comprar#envios">Envíos y retiros</Link>
-              </li>
-              <li>
-                <Link to="/como-comprar#cambios">Cambios y devoluciones</Link>
-              </li>
+              {enlacesAyuda.map((seccion) => (
+                <li key={seccion}>
+                  <button
+                    type="button"
+                    className="lm-footer-enlace"
+                    onClick={() => setSeccionEnConstruccion(seccion)}
+                  >
+                    {seccion}
+                  </button>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -78,9 +92,28 @@ function Footer() {
       <div className="lm-footer-legal">
         <div className="container d-flex flex-wrap justify-content-between gap-2 py-3">
           <span>© 2026 La Mesa · Tienda ficticia del proyecto integrador.</span>
-          <span>Términos y condiciones · Privacidad</span>
+          <span className="d-flex flex-wrap gap-1">
+            {enlacesLegales.map((seccion, indice) => (
+              <span key={seccion}>
+                {indice > 0 && " · "}
+                <button
+                  type="button"
+                  className="lm-footer-enlace"
+                  onClick={() => setSeccionEnConstruccion(seccion)}
+                >
+                  {seccion}
+                </button>
+              </span>
+            ))}
+          </span>
         </div>
       </div>
+
+      <ModalEnConstruccion
+        abierto={seccionEnConstruccion !== null}
+        onCerrar={() => setSeccionEnConstruccion(null)}
+        seccion={seccionEnConstruccion}
+      />
     </footer>
   );
 }

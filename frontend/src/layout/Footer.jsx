@@ -1,38 +1,10 @@
 import { Link } from "react-router";
-import { Logo } from "./Navbar";
+import Logo from "./Logo";
 
 function Footer() {
   return (
     <footer className="lm-footer mt-5">
       <div className="container py-5">
-        <div className="row g-3 align-items-center">
-          <div className="col-md-6">
-            <h2 className="h5 fw-bold mb-1">
-              Recibí novedades y recomendaciones
-            </h2>
-            <p className="mb-0">
-              Una vez al mes, juegos nuevos y sugerencias para cada tipo de
-              grupo.
-            </p>
-          </div>
-          <form
-            className="col-md-6 d-flex gap-2"
-            onSubmit={(e) => e.preventDefault()}
-          >
-            <input
-              type="email"
-              className="form-control"
-              placeholder="Tu correo electrónico"
-              aria-label="Tu correo electrónico"
-            />
-            <button type="submit" className="btn btn-warning fw-semibold">
-              Suscribirme
-            </button>
-          </form>
-        </div>
-
-        <hr className="my-5" />
-
         <div className="row g-4">
           <div className="col-lg-3">
             <Logo />
@@ -42,13 +14,19 @@ function Footer() {
           </div>
 
           <div className="col-6 col-md-3 col-lg-2">
-            <h3 className="h6 fw-bold">Tienda</h3>
+            <h3 className="h6 fw-bold">Navegación</h3>
             <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
               <li>
-                <Link to="/juegos">Catálogo</Link>
+                <Link to="/">Inicio</Link>
               </li>
               <li>
-                <Link to="/carrito">Carrito</Link>
+                <Link to="/juegos">Juegos</Link>
+              </li>
+              <li>
+                <Link to="/nosotros">Nosotros</Link>
+              </li>
+              <li>
+                <Link to="/como-comprar">Cómo comprar</Link>
               </li>
             </ul>
           </div>
@@ -56,9 +34,15 @@ function Footer() {
           <div className="col-6 col-md-3 col-lg-2">
             <h3 className="h6 fw-bold">Ayuda</h3>
             <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
-              <li>Envíos y retiros</li>
-              <li>Cambios y devoluciones</li>
-              <li>Medios de pago</li>
+              <li>
+                <Link to="/como-comprar#pagos">Medios de pago</Link>
+              </li>
+              <li>
+                <Link to="/como-comprar#envios">Envíos y retiros</Link>
+              </li>
+              <li>
+                <Link to="/como-comprar#cambios">Cambios y devoluciones</Link>
+              </li>
             </ul>
           </div>
 
@@ -93,9 +77,7 @@ function Footer() {
 
       <div className="lm-footer-legal">
         <div className="container d-flex flex-wrap justify-content-between gap-2 py-3">
-          <span>
-            © 2026 La Mesa · Tienda ficticia del proyecto integrador.
-          </span>
+          <span>© 2026 La Mesa · Tienda ficticia del proyecto integrador.</span>
           <span>Términos y condiciones · Privacidad</span>
         </div>
       </div>

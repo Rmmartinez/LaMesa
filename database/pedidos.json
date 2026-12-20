@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "usuario_id": 2,
+    "checkout_id": 1,
+    "fecha": "2026-11-02T14:35:00-03:00",
+    "estado": "recibido",
+    "subtotal": 48500.0,
+    "envio": 3500.0,
+    "total": 52000.0
+  },
+  {
+    "id": 2,
+    "usuario_id": 2,
+    "checkout_id": 2,
+    "fecha": "2026-11-18T10:12:00-03:00",
+    "estado": "enviado",
+    "subtotal": 64000.0,
+    "envio": 3500.0,
+    "total": 67500.0
+  },
+  {
+    "id": 3,
+    "usuario_id": 1,
+    "checkout_id": 3,
+    "fecha": "2026-12-01T19:48:00-03:00",
+    "estado": "confirmado",
+    "subtotal": 80500.0,
+    "envio": 0.0,
+    "total": 80500.0
+  },
+  {
+    "id": 4,
+    "usuario_id": 2,
+    "checkout_id": 4,
+    "fecha": "2026-12-10T09:05:00-03:00",
+    "estado": "en_espera",
+    "subtotal": 32000.0,
+    "envio": 3500.0,
+    "total": 35500.0
+  },
+  {
+    "id": 5,
+    "usuario_id": 2,
+    "checkout_id": 5,
+    "fecha": "2026-12-14T16:20:00-03:00",
+    "estado": "cancelado",
+    "subtotal": 48500.0,
+    "envio": 3500.0,
+    "total": 52000.0
+  }
+]

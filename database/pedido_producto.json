@@ -1,0 +1,44 @@
+[
+  {
+    "pedido_id": 1,
+    "producto_id": 1,
+    "cantidad": 1,
+    "precio_unitario": 48500.0,
+    "costo_unitario": 29100.0
+  },
+  {
+    "pedido_id": 2,
+    "producto_id": 2,
+    "cantidad": 2,
+    "precio_unitario": 32000.0,
+    "costo_unitario": 19200.0
+  },
+  {
+    "pedido_id": 3,
+    "producto_id": 1,
+    "cantidad": 1,
+    "precio_unitario": 48500.0,
+    "costo_unitario": 29100.0
+  },
+  {
+    "pedido_id": 3,
+    "producto_id": 2,
+    "cantidad": 1,
+    "precio_unitario": 32000.0,
+    "costo_unitario": 19200.0
+  },
+  {
+    "pedido_id": 4,
+    "producto_id": 2,
+    "cantidad": 1,
+    "precio_unitario": 32000.0,
+    "costo_unitario": 19200.0
+  },
+  {
+    "pedido_id": 5,
+    "producto_id": 1,
+    "cantidad": 1,
+    "precio_unitario": 48500.0,
+    "costo_unitario": 29100.0
+  }
+]

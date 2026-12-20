@@ -17,6 +17,7 @@ Que aparezca un boton de ir a admin panel si se logueo un administrador. *COMPAR
 Que en el dashboard muestre la ganancia esperada por producto. La cantidad vendida y el mas vendido.
 
 
+            <Route path="pedidos/:id/detalle" element={<PedidosFormPage />} />
 
 
 //BASE de datos

@@ -5,6 +5,7 @@ const SECCIONES = [
   { ruta: "/admin", nombre: "Dashboard", end: true },
   { ruta: "/admin/productos", nombre: "Productos" },
   { ruta: "/admin/usuarios", nombre: "Usuarios" },
+  { ruta: "/admin/pedidos", nombre: "Pedidos" },
 ];
 
 function BarraLateralAdmin() {

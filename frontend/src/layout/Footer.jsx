@@ -3,12 +3,6 @@ import { Link } from "react-router";
 import Logo from "./Logo";
 import ModalEnConstruccion from "../shared/components/ModalEnConstruccion";
 
-const enlacesAyuda = [
-  "Medios de pago",
-  "Envíos y retiros",
-  "Cambios y devoluciones",
-];
-
 const enlacesLegales = ["Términos y condiciones", "Privacidad"];
 
 function Footer() {
@@ -18,14 +12,14 @@ function Footer() {
     <footer className="lm-footer mt-5">
       <div className="container py-5">
         <div className="row g-4">
-          <div className="col-lg-3">
+          <div className="col-lg-4">
             <Logo />
             <p className="mt-3 mb-0">
               Juegos para compartir en familia, con amigos o en el aula.
             </p>
           </div>
 
-          <div className="col-6 col-md-3 col-lg-2">
+          <div className="col-6 col-md-4 col-lg-2">
             <h3 className="h6 fw-bold">Navegación</h3>
             <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
               <li>
@@ -43,24 +37,7 @@ function Footer() {
             </ul>
           </div>
 
-          <div className="col-6 col-md-3 col-lg-2">
-            <h3 className="h6 fw-bold">Ayuda</h3>
-            <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
-              {enlacesAyuda.map((seccion) => (
-                <li key={seccion}>
-                  <button
-                    type="button"
-                    className="lm-footer-enlace"
-                    onClick={() => setSeccionEnConstruccion(seccion)}
-                  >
-                    {seccion}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="col-md-6 col-lg-2">
+          <div className="col-6 col-md-4 col-lg-3">
             <h3 className="h6 fw-bold">Contacto</h3>
             <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
               <li>Av. de los Juegos 1234, CABA</li>
@@ -69,7 +46,7 @@ function Footer() {
             </ul>
           </div>
 
-          <div className="col-md-6 col-lg-3">
+          <div className="col-md-4 col-lg-3">
             <h3 className="h6 fw-bold">Horarios de atención</h3>
             <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
               <li className="d-flex justify-content-between">

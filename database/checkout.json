@@ -1,0 +1,67 @@
+[
+  {
+    "id": 1,
+    "usuario_id": 2,
+    "nombre": "Nahuel Gómez",
+    "email": "cliente@tiendajuegos.com",
+    "telefono": "+54 11 5555-1234",
+    "direccion": "Av. Corrientes 1234, 5° B",
+    "ciudad": "Ciudad Autónoma de Buenos Aires",
+    "provincia": "Buenos Aires",
+    "codigo_postal": "C1043",
+    "nota": "Tocar timbre 5B. Si no hay nadie, dejar en portería.",
+    "creado_en": "2026-11-02T14:33:00-03:00"
+  },
+  {
+    "id": 2,
+    "usuario_id": 2,
+    "nombre": "Nahuel Gómez",
+    "email": "cliente@tiendajuegos.com",
+    "telefono": "+54 11 5555-1234",
+    "direccion": "Av. Corrientes 1234, 5° B",
+    "ciudad": "Ciudad Autónoma de Buenos Aires",
+    "provincia": "Buenos Aires",
+    "codigo_postal": "C1043",
+    "nota": "",
+    "creado_en": "2026-11-18T10:10:00-03:00"
+  },
+  {
+    "id": 3,
+    "usuario_id": 1,
+    "nombre": "Administrador",
+    "email": "admin@tiendajuegos.com",
+    "telefono": "+54 351 444-9876",
+    "direccion": "Bv. San Juan 450",
+    "ciudad": "Córdoba",
+    "provincia": "Córdoba",
+    "codigo_postal": "X5000",
+    "nota": "Es un regalo, no incluir factura en la caja.",
+    "creado_en": "2026-12-01T19:45:00-03:00"
+  },
+  {
+    "id": 4,
+    "usuario_id": 2,
+    "nombre": "Nahuel Gómez",
+    "email": "cliente@tiendajuegos.com",
+    "telefono": "+54 11 5555-1234",
+    "direccion": "Calle 7 N° 820",
+    "ciudad": "La Plata",
+    "provincia": "Buenos Aires",
+    "codigo_postal": "B1900",
+    "nota": "Entregar por la tarde.",
+    "creado_en": "2026-12-10T09:02:00-03:00"
+  },
+  {
+    "id": 5,
+    "usuario_id": 2,
+    "nombre": "Nahuel Gómez",
+    "email": "cliente@tiendajuegos.com",
+    "telefono": "+54 11 5555-1234",
+    "direccion": "Av. Corrientes 1234, 5° B",
+    "ciudad": "Ciudad Autónoma de Buenos Aires",
+    "provincia": "Buenos Aires",
+    "codigo_postal": "C1043",
+    "nota": "",
+    "creado_en": "2026-12-14T16:18:00-03:00"
+  }
+]

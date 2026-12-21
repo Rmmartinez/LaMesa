@@ -32,6 +32,8 @@ import DashboardPage from "../features/admin/pages/DashboardPage";
 import AnaliticasPage from "../features/admin/pages/AnaliticasPage";
 import ProductosAdminPage from "../features/admin/pages/ProductosAdminPage";
 import ProductoFormPage from "../features/admin/pages/ProductoFormPage";
+import PedidoAdminPage from "../features/admin/pages/PedidoAdminPage";
+import PedidoFormPage from "../features/admin/pages/PedidoFormPage";
 
 // Shared
 import NoEncontradaPage from "../shared/pages/NoEncontradaPage";
@@ -79,6 +81,8 @@ function AppRouter() {
               />
               <Route path="usuarios" element={<UserAdminPage />} />
               <Route path="usuarios/:id/editar" element={<UserFormPage />} />
+              <Route path="pedidos/" element={<PedidoAdminPage />} />
+              <Route path="pedidos/:id/detalle" element={<PedidoFormPage />} />
             </Route>
           </Route>
 

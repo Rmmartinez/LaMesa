@@ -32,3 +32,15 @@ export function getProductos(opciones) {
 export function getUsuarios(opciones) {
   return getJson("usuarios", opciones);
 }
+
+export function getPedidos(opciones) {
+  return getJson("pedidos", opciones);
+}
+
+export function getCheckouts(opciones) {
+  return getJson("checkout", opciones);
+}
+
+export function getPedidoProductos(opciones) {
+  return getJson("pedido_producto", opciones);
+}

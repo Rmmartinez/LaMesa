@@ -1,6 +1,6 @@
 # Arquitectura del Backend
 
-El backend sigue una arquitectura modular en capas sobre Node.js (ESM), Express y PostgreSQL, pensada para mantener el acoplamiento bajo y facilitar el crecimiento del proyecto.
+El backend sigue una arquitectura modular en capas sobre Node.js (ESM), Express y PostgreSQL, pensada para mantener el acoplamiento bajo, proteger credenciales y facilitar el crecimiento del proyecto.
 
 ## Estructura de carpetas
 
@@ -48,7 +48,7 @@ backend/
 Organizar por dominio funcional aísla cada módulo y separa responsabilidades en capas:
 - **`routes`**: define exclusivamente los endpoints REST y los verbos HTTP (`GET`, `POST`, etc.).
 - **`controller`**: recibe `req` y `res`, gestiona la validación de entrada y delega al servicio.
-- **`service`**: concentra la lógica de negocio y puede coordinar uno o varios repositorios (o fuentes de datos) sin acoplar rutas ni controladores al motor de base de datos.
+- **`service`**: concentra la lógica de negocio (incluyendo hashing con `bcryptjs`, comparación y firma de JWT con `jsonwebtoken`) y puede coordinar uno o varios repositorios (o fuentes de datos) sin acoplar rutas ni controladores al motor de base de datos.
 - **`repository`**: única capa que conoce SQL nativo y habla con el pool de conexiones.
 
 ### 2. Arranque y separación entre `app.js` y `server.js`
@@ -59,7 +59,7 @@ Organizar por dominio funcional aísla cada módulo y separa responsabilidades e
 Incluir `"type": "module"` habilita `import` y `export` nativos en todo el proyecto.
 
 ### 4. Variables de entorno (`.env` y `config/env.js`)
-- Centralizar `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD` y `PGDATABASE` fuera del código evita exponer secretos y permite cargarlos con `process.loadEnvFile()`.
+- Centralizar `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`, `PGDATABASE` y `JWT_SECRET` fuera del código evita exponer secretos y permite cargarlos con `process.loadEnvFile()`.
 - Mantener `.env` en `.gitignore` y versionar solo `.env.example` con las claves sin valores reales.
 
 ### 5. CORS centralizado (`config/cors.js`)
@@ -78,3 +78,23 @@ Como el frontend (React/Vite) y el backend corren en orígenes o puertos distint
 ### 8. Base de datos e índices (`database/db/`)
 - Mantener `schema.sql` (DDL) y `seed.sql` (DML) separados del código de aplicación facilita reproducciones y entornos limpios (por ejemplo, con `TRUNCATE` en desarrollo).
 - En PostgreSQL, `PRIMARY KEY` y `UNIQUE` crean índices B-Tree automáticos, pero las claves foráneas (`REFERENCES`) **no**. Agregar `CREATE INDEX` en columnas FK evita *sequential scans* en `JOIN`s y borrados/actualizaciones referenciales.
+
+## Seguridad, autenticación y JWT
+
+### 1. Protección de datos y contraseñas
+- **Minimización (Ley 25.326)**: solicitar y almacenar solo los datos estrictamente necesarios para la finalidad del sistema, evitando información sensible innecesaria.
+- **Hashing con `bcrypt`**: nunca guardar contraseñas en texto plano ni enviarlas en JSON o tokens. Persistir únicamente hashes unidireccionales con sal aleatoria y costo computacional.
+- **Sanitización de respuestas**: eliminar siempre `password_hash` del objeto de usuario antes de responder al frontend.
+
+### 2. Flujo de login, autenticación y autorización
+- **Login (`POST /api/auth/login`)**: valida credenciales con `bcrypt.compare` y emite un JWT si coinciden.
+- **Autenticación (`authMiddleware.js` / `verificarToken`)**: verifica en cada ruta protegida que el token sea válido y no haya expirado; si falla, responde `401 Unauthorized`.
+- **Autorización (`autorizar('rol')`)**: evalúa permisos sobre `req.usuario` (extraído del token); si el rol no habilita la operación, responde `403 Forbidden`.
+
+### 3. Reglas del JWT
+- **Estructura**: tres segmentos separados por puntos (`Header.Payload.Signature`), con algoritmos como `HS256` y claims como `id`, `rol` y `exp`.
+- **Firma**: generada solo en el servidor con `JWT_SECRET`; cualquier alteración del payload invalida la firma y hace que la API rechace la petición.
+- **Payload no confidencial**: al ir codificado en Base64 es legible sin clave, por lo que está prohibido incluir contraseñas o datos sensibles.
+
+### 4. Integración con React / Express
+- Tras un `200 OK` en login, el cliente almacena el token (por ejemplo, en `localStorage` o `sessionStorage`) y lo adjunta en cada solicitud protegida como `Authorization: Bearer <token>`.
